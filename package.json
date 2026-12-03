@@ -1,0 +1,23 @@
+{
+  "name": "dsh-diet",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "健怡版 dsh · 本地饮食日志与日常陪伴",
+  "engines": { "dsh": "^0.2.2-rc.5" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["index.js", "journal.js", "voyage.js", "client.js", "cordis.patch.yml", "locale", "assets"],
+  "scripts": { "test": "node --test" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-ui-workspace"]
+    }
+  }
+}
