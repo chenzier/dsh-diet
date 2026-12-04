@@ -1,0 +1,1241 @@
+{
+  "id": "naval",
+  "name": {
+    "zh": "蔚蓝航海篇",
+    "en": "Azure Voyage"
+  },
+  "milestones": [
+    {
+      "day": 0,
+      "id": "harbor",
+      "zh": "启航港",
+      "en": "Departure Harbor",
+      "flavor": {
+        "zh": "系缆桩上还留着早潮的水印。",
+        "en": "The morning tide left its mark on the bollards."
+      }
+    },
+    {
+      "day": 30,
+      "id": "openSea",
+      "zh": "第一片远海",
+      "en": "Open Sea",
+      "flavor": {
+        "zh": "最后一只近岸浮标从船尾掠过，海图上只剩一道宽宽的蓝。",
+        "en": "The last coastal buoy slips astern. A broad stretch of blue opens on the chart."
+      }
+    },
+    {
+      "day": 60,
+      "id": "midHarbor",
+      "zh": "中途港湾",
+      "en": "Midway Haven",
+      "flavor": {
+        "zh": "修帆匠收起针线，码头上有人给刚进港的船递来热茶。",
+        "en": "The sailmaker puts away her needle. Someone on the quay offers hot tea to arriving boats."
+      }
+    },
+    {
+      "day": 90,
+      "id": "tradeWinds",
+      "zh": "信风尽头",
+      "en": "Trade Winds End",
+      "flavor": {
+        "zh": "这里的风向旗总朝同一边，港务员干脆用它晾手帕。",
+        "en": "The wind vane always points the same way here. The harbormaster uses it to dry a handkerchief."
+      }
+    },
+    {
+      "day": 120,
+      "id": "newLand",
+      "zh": "新大陆",
+      "en": "New Land",
+      "flavor": {
+        "zh": "岸上有人举灯领航，旧海图的最后一格有了地名。",
+        "en": "Someone on shore raises a pilot light. The last square on the chart has a name at last."
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": "harbor_wake",
+      "zh": "港口尾波",
+      "en": "Harbor Wake",
+      "introZh": "码头的说话声渐渐远了，先熟悉手里的舵。",
+      "introEn": "Voices on the dock fade. Take a moment to get used to the helm.",
+      "clearZh": "港墙已经看不见了。你亲手把船领出了港。",
+      "clearEn": "The harbor wall is out of sight. You steered her out yourself.",
+      "rewardCoins": 20
+    },
+    {
+      "id": "gull_passage",
+      "zh": "海鸥航道",
+      "en": "Gull Passage",
+      "introZh": "白翅海鸥沿着渔标飞，给陌生的海面画出一条线。",
+      "introEn": "Gulls follow the fishing markers, tracing a line across unfamiliar water.",
+      "clearZh": "最后一个渔标从右舷过去，海鸥也折返了。",
+      "clearEn": "The last marker passes to starboard, and the gulls turn home.",
+      "rewardCoins": 25
+    },
+    {
+      "id": "seaglass_banks",
+      "zh": "海玻璃浅滩",
+      "en": "Sea Glass Banks",
+      "introZh": "水色渐浅，从船头能看见沙底一圈圈波纹。",
+      "introEn": "The sea pales. From the bow you can see ripples in the sand below.",
+      "clearZh": "浅滩留在身后，甲板上还搁着一块磨圆的绿玻璃。",
+      "clearEn": "The banks are behind you. A smooth bit of green glass still sits on deck.",
+      "rewardCoins": 30
+    },
+    {
+      "id": "bellwater_reach",
+      "zh": "铜铃水道",
+      "en": "Bellwater Reach",
+      "introZh": "雾里偶尔响一声浮标铜铃，听清了再选航向。",
+      "introEn": "A buoy bell sounds now and then in the fog. Listen before choosing a heading.",
+      "clearZh": "最后一声铃响落在船尾，前面的水道已经放晴。",
+      "clearEn": "The last bell fades astern. The channel ahead has cleared.",
+      "rewardCoins": 35
+    },
+    {
+      "id": "lamplit_roads",
+      "zh": "灯火锚地",
+      "en": "Lamplit Anchorage",
+      "introZh": "过夜的船陆续点灯，给后来者留出一道入口。",
+      "introEn": "Anchored boats light their lamps one by one, leaving a lane for late arrivals.",
+      "clearZh": "你帮最后一艘船系好缆绳，码头递来了一杯热茶。",
+      "clearEn": "You tie up the last arriving boat. Someone on the quay hands you hot tea.",
+      "rewardCoins": 40
+    },
+    {
+      "id": "rain_shelf",
+      "zh": "雨幕外沿",
+      "en": "Along the Rain Line",
+      "introZh": "雨带和船同向走，甲板上能听出雨脚离船还有多远。",
+      "introEn": "The band of rain keeps pace with the boat. You can hear how far away it is.",
+      "clearZh": "雨声终于落到船后，折起来的帆也晾干了。",
+      "clearEn": "The rain falls astern at last, and the furled sails have dried.",
+      "rewardCoins": 45
+    },
+    {
+      "id": "moon_tack",
+      "zh": "月下换舷",
+      "en": "Moonlit Tack",
+      "introZh": "月影正好落在航标边，夜班舵手把灯罩擦亮。",
+      "introEn": "Moonlight falls beside the marker. The night helmsman wipes the lamp glass.",
+      "clearZh": "天亮时，值夜的人在海图上落下最后一个记号。",
+      "clearEn": "At dawn, the night watch makes its last mark on the chart.",
+      "rewardCoins": 50
+    },
+    {
+      "id": "westwind_lane",
+      "zh": "借西风",
+      "en": "Westwind Lane",
+      "introZh": "偏西的风稳了一整夜，船长换上了补过的轻帆。",
+      "introEn": "A steady west wind held all night. The captain sets the patched light sail.",
+      "clearZh": "一路顺风，连昨晚没干的帆角也吹透了。",
+      "clearEn": "The wind held all the way. Even last night's damp sail corners have dried.",
+      "rewardCoins": 55
+    },
+    {
+      "id": "landfall_sounding",
+      "zh": "探岸测深",
+      "en": "Landfall Soundings",
+      "introZh": "船头放下测深绳，绳底第一次带上岸边的细沙。",
+      "introEn": "The sounding line comes up with its first traces of sand from shore.",
+      "clearZh": "你收起测深绳，岸上已经有人等着接缆。",
+      "clearEn": "You coil the sounding line. Someone ashore is waiting to catch the mooring rope.",
+      "rewardCoins": 60
+    }
+  ],
+  "relics": [
+    {
+      "id": "star_shell",
+      "icon": "🐚",
+      "rarity": "common",
+      "name": "星辉贝壳",
+      "en": "Starlit Shell",
+      "desc": "潮汐退去时留在浅滩的微光贝壳。",
+      "descEn": "A faint glowing shell left by the tide."
+    },
+    {
+      "id": "wind_compass",
+      "icon": "🧭",
+      "rarity": "common",
+      "name": "海风罗盘",
+      "en": "Breeze Compass",
+      "desc": "总是指向最让你舒服的节奏。",
+      "descEn": "Always points toward a steady pace."
+    },
+    {
+      "id": "warm_teapot",
+      "icon": "🫖",
+      "rarity": "common",
+      "name": "暖灯茶壶",
+      "en": "Lantern Teapot",
+      "desc": "夜航时给甲板添一口热茶。",
+      "descEn": "Keeps the deck warm on quiet nights."
+    },
+    {
+      "id": "salt_journal",
+      "icon": "📜",
+      "rarity": "common",
+      "name": "盐雾手记",
+      "en": "Salt-Mist Note",
+      "desc": "漂流瓶里夹着前人的短诗。",
+      "descEn": "A short poem tucked inside a drift bottle."
+    },
+    {
+      "id": "jade_glass",
+      "icon": "💎",
+      "rarity": "uncommon",
+      "name": "翡翠海玻璃",
+      "en": "Sea-Jade Glass",
+      "desc": "被海浪打磨圆润的碧绿玻璃。",
+      "descEn": "Smooth emerald glass polished by waves."
+    },
+    {
+      "id": "whale_carving",
+      "icon": "🐋",
+      "rarity": "uncommon",
+      "name": "白鲸木雕",
+      "en": "Beluga Carving",
+      "desc": "海上浮市老木匠留下的小护符。",
+      "descEn": "A small charm carved at the floating market."
+    },
+    {
+      "id": "lantern_feather",
+      "icon": "🪶",
+      "rarity": "uncommon",
+      "name": "夜灯海鸥羽",
+      "en": "Lantern Gull Feather",
+      "desc": "在迷雾灯塔顶捡到的银白羽毛。",
+      "descEn": "A silver feather found atop the fog lighthouse."
+    },
+    {
+      "id": "coral_key",
+      "icon": "🗝️",
+      "rarity": "rare",
+      "name": "珊瑚小钥匙",
+      "en": "Coral Key",
+      "desc": "据说能打开中途港湾的旧木箱。",
+      "descEn": "Said to open an old chest at Midway Haven."
+    },
+    {
+      "id": "monsoon_bell",
+      "icon": "🔔",
+      "rarity": "rare",
+      "name": "季风铜铃",
+      "en": "Monsoon Bell",
+      "desc": "起风时会发出清脆的响声。",
+      "descEn": "Chimes softly whenever a tailwind rises."
+    },
+    {
+      "id": "moon_astrolabe",
+      "icon": "🌙",
+      "rarity": "rare",
+      "name": "月影星盘",
+      "en": "Moon Astrolabe",
+      "desc": "在信风尽头观测星轨的黄铜盘。",
+      "descEn": "Brass disc for reading stars at Trade Winds End."
+    },
+    {
+      "id": "aurora_bottle",
+      "icon": "✨",
+      "rarity": "epic",
+      "name": "极光玻璃瓶",
+      "en": "Aurora Bottle",
+      "desc": "封存着一小缕海上极光。",
+      "descEn": "Holds a tiny ribbon of sea aurora."
+    },
+    {
+      "id": "newland_seal",
+      "icon": "🏅",
+      "rarity": "epic",
+      "name": "新大陆火漆印",
+      "en": "New Land Seal",
+      "desc": "抵达新大陆的航海纪念印章。",
+      "descEn": "Commemorative seal of reaching New Land."
+    }
+  ],
+  "tileCycle": [
+    "bottle",
+    "island",
+    "current",
+    "lighthouse",
+    "market",
+    "storm"
+  ],
+  "earlyTiles": {
+    "1": "bottle",
+    "2": "island",
+    "3": "current",
+    "4": "bottle",
+    "5": "lighthouse",
+    "6": "island"
+  },
+  "encounters": [
+    {
+      "id": "bottle",
+      "tileType": "bottle",
+      "icon": "🍾",
+      "title": "漂流瓶奇遇",
+      "enTitle": "Glowing Drift Bottle",
+      "story": "船舷旁漂来一只塞着蜡封纸卷的玻璃瓶，海浪正把它推向船尾。",
+      "enStory": "A wax-sealed glass bottle bobs beside the hull on the gentle swell.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "捞起拆开看看",
+          "enLabel": "Fish it out",
+          "hint": "收录一件未拥有的图鉴，集齐后得 35 金币",
+          "enHint": "Collect a new relic, or gain 35 coins if the collection is complete",
+          "effect": "relic_or_coins"
+        },
+        {
+          "label": "顺着洋流直行",
+          "enLabel": "Ride the breeze",
+          "hint": "额外前进 2 格",
+          "enHint": "+2 bonus spaces",
+          "effect": "boost_2"
+        }
+      ]
+    },
+    {
+      "id": "borrowed_recipe",
+      "tileType": "bottle",
+      "icon": "🍾",
+      "title": "油纸菜谱",
+      "enTitle": "Recipe on Oiled Paper",
+      "story": "厨子认出瓶口的蓝线，浮市摊主习惯拿它来扎菜谱。",
+      "enStory": "The chef recognizes the blue thread at the neck. Market cooks use it to tie up recipes.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "捞起菜谱",
+          "enLabel": "Retrieve the recipe",
+          "hint": "收录一件未拥有的图鉴，集齐后得 35 金币",
+          "enHint": "Collect a new relic, or gain 35 coins if the collection is complete",
+          "effect": "relic_or_coins"
+        },
+        {
+          "label": "乘风过沙嘴",
+          "enLabel": "Catch the wind past the spit",
+          "hint": "额外前进 2 格",
+          "enHint": "+2 bonus spaces",
+          "effect": "boost_2"
+        }
+      ]
+    },
+    {
+      "id": "first_watch",
+      "tileType": "bottle",
+      "icon": "🍾",
+      "title": "第一班岗",
+      "enTitle": "First Watch",
+      "story": "瓶里是新手第一次值夜画的星图，最亮的一颗画在了纸背。",
+      "enStory": "A sailor on their first night watch drew the stars. The brightest one is on the back.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "摊开星图",
+          "enLabel": "Unfold the star chart",
+          "hint": "收录一件未拥有的图鉴，集齐后得 35 金币",
+          "enHint": "Collect a new relic, or gain 35 coins if the collection is complete",
+          "effect": "relic_or_coins"
+        },
+        {
+          "label": "顺风驶出这片水域",
+          "enLabel": "Sail out with the wind",
+          "hint": "额外前进 2 格",
+          "enHint": "+2 bonus spaces",
+          "effect": "boost_2"
+        }
+      ]
+    },
+    {
+      "id": "dry_laces",
+      "tileType": "bottle",
+      "icon": "🍾",
+      "title": "备用鞋带",
+      "enTitle": "Spare Laces",
+      "story": "教练摇了摇瓶子，里面两根干鞋带压着一张纸条。",
+      "enStory": "The coach shakes the bottle. Inside, two dry laces weigh down a folded note.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "拆开看看纸条",
+          "enLabel": "Read the note",
+          "hint": "收录一件未拥有的图鉴，集齐后得 35 金币",
+          "enHint": "Collect a new relic, or gain 35 coins if the collection is complete",
+          "effect": "relic_or_coins"
+        },
+        {
+          "label": "继续沿防波堤走",
+          "enLabel": "Sail along the breakwater",
+          "hint": "额外前进 2 格",
+          "enHint": "+2 bonus spaces",
+          "effect": "boost_2"
+        }
+      ]
+    },
+    {
+      "id": "return_address",
+      "tileType": "bottle",
+      "icon": "🍾",
+      "title": "回信地址",
+      "enTitle": "Return Address",
+      "story": "蜡塞下面压着一枚邮戳，正是厨子家乡的旧码头。",
+      "enStory": "The stamp beneath the wax is from the old quay in the chef's hometown.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "取出信封留作纪念",
+          "enLabel": "Keep the envelope",
+          "hint": "收录一件未拥有的图鉴，集齐后得 35 金币",
+          "enHint": "Collect a new relic, or gain 35 coins if the collection is complete",
+          "effect": "relic_or_coins"
+        },
+        {
+          "label": "跟着潮水向前",
+          "enLabel": "Follow the tide onward",
+          "hint": "额外前进 2 格",
+          "enHint": "+2 bonus spaces",
+          "effect": "boost_2"
+        }
+      ]
+    },
+    {
+      "id": "island",
+      "tileType": "island",
+      "icon": "🏝️",
+      "title": "无名小岛登陆",
+      "enTitle": "Uncharted Cove",
+      "story": "前方出现一座长满椰树的小沙洲，浅滩上有闪光的东西，树荫下也适合歇脚。",
+      "enStory": "A quiet sandy cove appears ahead, glinting shells along the shore.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "上岸寻宝",
+          "enLabel": "Explore the shore",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        },
+        {
+          "label": "在树荫补给整备",
+          "enLabel": "Restock supplies",
+          "hint": "下次掷骰 +1 幸运加成",
+          "enHint": "Next roll +1 buff",
+          "effect": "lucky_buff"
+        }
+      ]
+    },
+    {
+      "id": "tide_pools",
+      "tileType": "island",
+      "icon": "🏝️",
+      "title": "退潮石池",
+      "enTitle": "Tide Pools",
+      "story": "教练试了试石阶，最高一层还干着，旁边石池底有东西在闪。",
+      "enStory": "The coach tests the steps. The highest ledge is still dry, and something gleams in the pool.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "到石池边找找",
+          "enLabel": "Look by the pools",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        },
+        {
+          "label": "在干石阶旁补给",
+          "enLabel": "Restock by the dry steps",
+          "hint": "下次掷骰 +1 幸运加成",
+          "enHint": "Next roll +1 buff",
+          "effect": "lucky_buff"
+        }
+      ]
+    },
+    {
+      "id": "citrus_terrace",
+      "tileType": "island",
+      "icon": "🏝️",
+      "title": "柑橘石阶",
+      "enTitle": "Citrus Terrace",
+      "story": "野柑橘沿着废弃石墙生长，树根旁露出半只陶罐。",
+      "enStory": "Wild citrus follows an abandoned terrace wall. Half a clay jar pokes out between the roots.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "看看根下的陶罐",
+          "enLabel": "Inspect the jar",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        },
+        {
+          "label": "在树荫补水",
+          "enLabel": "Refill bottles in the shade",
+          "hint": "下次掷骰 +1 幸运加成",
+          "enHint": "Next roll +1 buff",
+          "effect": "lucky_buff"
+        }
+      ]
+    },
+    {
+      "id": "survey_stake",
+      "tileType": "island",
+      "icon": "🏝️",
+      "title": "旧测绘桩",
+      "enTitle": "Old Survey Stake",
+      "story": "最高的山脊露出一截铜桩，编号比现用海图还早。",
+      "enStory": "A brass stake on the ridge carries numbers older than the chart on board.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "拓下桩上的刻字",
+          "enLabel": "Take a rubbing",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        },
+        {
+          "label": "回背风处整备",
+          "enLabel": "Restock on the sheltered shore",
+          "hint": "下次掷骰 +1 幸运加成",
+          "enHint": "Next roll +1 buff",
+          "effect": "lucky_buff"
+        }
+      ]
+    },
+    {
+      "id": "swallow_steps",
+      "tileType": "island",
+      "icon": "🏝️",
+      "title": "燕巢石阶",
+      "enTitle": "Swallow Steps",
+      "story": "石阶尽头的棚子底下全是燕巢，棚前的空地有一只旧木箱。",
+      "enStory": "Swallows nest under the shed at the top of the steps. An old crate sits in the clearing below.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "检查空地上的木箱",
+          "enLabel": "Check the crate",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        },
+        {
+          "label": "在空地歇脚补给",
+          "enLabel": "Rest and restock in the clearing",
+          "hint": "下次掷骰 +1 幸运加成",
+          "enHint": "Next roll +1 buff",
+          "effect": "lucky_buff"
+        }
+      ]
+    },
+    {
+      "id": "current",
+      "tileType": "current",
+      "icon": "🌊",
+      "title": "青色顺风洋流",
+      "enTitle": "Emerald Tailwind Current",
+      "story": "一条温暖的洋流在海面泛起银光，拉满帆可以借风冲刺，或者顺手撒网。",
+      "enStory": "A warm ribbon of current shimmers ahead—ride it fast or cast a quick net.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "拉满帆借风冲刺",
+          "enLabel": "Ride the current",
+          "hint": "立刻再前行 3 格！",
+          "enHint": "Surge +3 spaces!",
+          "effect": "boost_3"
+        },
+        {
+          "label": "顺手撒一网捞宝",
+          "enLabel": "Cast a net",
+          "hint": "直接获得 +24 金币",
+          "enHint": "Gain +24 coins",
+          "effect": "coins_24"
+        }
+      ]
+    },
+    {
+      "id": "silver_thread",
+      "tileType": "current",
+      "icon": "🌊",
+      "title": "银线水道",
+      "enTitle": "Silver Thread",
+      "story": "潮流把海沫拉成一条细线，刚好穿过两排浮标。右边的浮箱正打着转。",
+      "enStory": "The tide draws a thread of foam between two rows of buoys. A crate spins off to starboard.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "沿银线穿标",
+          "enLabel": "Follow the foam through the buoys",
+          "hint": "立刻再前行 3 格！",
+          "enHint": "Surge +3 spaces!",
+          "effect": "boost_3"
+        },
+        {
+          "label": "捞起转圈的浮箱",
+          "enLabel": "Haul in the spinning crate",
+          "hint": "直接获得 +24 金币",
+          "enHint": "Gain +24 coins",
+          "effect": "coins_24"
+        }
+      ]
+    },
+    {
+      "id": "kettle_eddy",
+      "tileType": "current",
+      "icon": "🌊",
+      "title": "茶壶回湾",
+      "enTitle": "Kettle Eddy",
+      "story": "回水湾弯得像茶壶嘴，厨子看见一篮生姜被托在不动的水面上。",
+      "enStory": "The backwater curls like a kettle spout. The chef spots a basket of ginger in the still water.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "走回湾外的快水",
+          "enLabel": "Take the fast water outside the eddy",
+          "hint": "立刻再前行 3 格！",
+          "enHint": "Surge +3 spaces!",
+          "effect": "boost_3"
+        },
+        {
+          "label": "拉回生姜篮",
+          "enLabel": "Pull in the ginger basket",
+          "hint": "直接获得 +24 金币",
+          "enHint": "Gain +24 coins",
+          "effect": "coins_24"
+        }
+      ]
+    },
+    {
+      "id": "marker_race",
+      "tileType": "current",
+      "icon": "🌊",
+      "title": "红标快流",
+      "enTitle": "Red Buoy Run",
+      "story": "教练拿两片木屑试水，一片从红标边飞过，另一片贴着旧货筐打转。",
+      "enStory": "The coach floats two wood chips. One races past the red buoy. The other circles an old cargo basket.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "跟红标的快水走",
+          "enLabel": "Take the fast lane by the red buoy",
+          "hint": "立刻再前行 3 格！",
+          "enHint": "Surge +3 spaces!",
+          "effect": "boost_3"
+        },
+        {
+          "label": "把货筐拉上来",
+          "enLabel": "Bring the cargo basket aboard",
+          "hint": "直接获得 +24 金币",
+          "enHint": "Gain +24 coins",
+          "effect": "coins_24"
+        }
+      ]
+    },
+    {
+      "id": "blue_slick",
+      "tileType": "current",
+      "icon": "🌊",
+      "title": "蓝镜平流",
+      "enTitle": "Blue Slick",
+      "story": "近水被风吹皱，外侧却有一道平滑的水带，一只浮包卡在交界处。",
+      "enStory": "Wind wrinkles the near water, but a smooth lane runs beyond it. A floating parcel is caught along the seam.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "转舵进平滑的水带",
+          "enLabel": "Steer into the smooth lane",
+          "hint": "立刻再前行 3 格！",
+          "enHint": "Surge +3 spaces!",
+          "effect": "boost_3"
+        },
+        {
+          "label": "勾回浮包",
+          "enLabel": "Hook the parcel out of the seam",
+          "hint": "直接获得 +24 金币",
+          "enHint": "Gain +24 coins",
+          "effect": "coins_24"
+        }
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "tileType": "lighthouse",
+      "icon": "🗼",
+      "title": "迷雾灯塔",
+      "enTitle": "Mist Lighthouse",
+      "story": "礁石上的老灯塔正微微闪烁，守塔人朝你的小船挥手示意。",
+      "enStory": "An old reef lighthouse flickers softly; the keeper waves to your ship.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "点亮主灯祈愿顺风",
+          "enLabel": "Light the beacon",
+          "hint": "下次掷骰 +2 幸运加成",
+          "enHint": "Next roll +2 buff",
+          "effect": "lucky_buff_2"
+        },
+        {
+          "label": "交换一张海图明信片",
+          "enLabel": "Trade a postcard",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        }
+      ]
+    },
+    {
+      "id": "broken_shutter",
+      "tileType": "lighthouse",
+      "icon": "🗼",
+      "title": "卡住的灯窗",
+      "enTitle": "Jammed Shutter",
+      "story": "盐壳卡住了灯窗，教练找来一根短柄，试了试借力的位置。",
+      "enStory": "Salt has jammed the beacon shutter. The coach finds a short lever and tests where to set it.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "一起抬开灯窗",
+          "enLabel": "Lift the shutter together",
+          "hint": "下次掷骰 +2 幸运加成",
+          "enHint": "Next roll +2 buff",
+          "effect": "lucky_buff_2"
+        },
+        {
+          "label": "跟守塔人换一枚旧窗扣",
+          "enLabel": "Trade for an old shutter latch",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        }
+      ]
+    },
+    {
+      "id": "tea_on_watch",
+      "tileType": "lighthouse",
+      "icon": "🗼",
+      "title": "灯塔值班茶",
+      "enTitle": "Watch Tea",
+      "story": "厨子带了一壶茶上灯塔，守塔人翻出去年冬天攒下的海邮信封。",
+      "enStory": "The chef brings tea up the tower. The keeper pulls out the sea post he saved last winter.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "陪守塔人点灯",
+          "enLabel": "Light the beacon with the keeper",
+          "hint": "下次掷骰 +2 幸运加成",
+          "enHint": "Next roll +2 buff",
+          "effect": "lucky_buff_2"
+        },
+        {
+          "label": "换一封冬日海邮",
+          "enLabel": "Trade for a letter from last winter",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        }
+      ]
+    },
+    {
+      "id": "double_flash",
+      "tileType": "lighthouse",
+      "icon": "🗼",
+      "title": "两道短光",
+      "enTitle": "Double Flash",
+      "story": "礁外的小艇等塔上连闪两下才肯进港，值班簿下还压着旧信号牌。",
+      "enStory": "A skiff outside the reef is waiting for two quick flashes. An old signal card sits beneath the watch log.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "替小艇发进港信号",
+          "enLabel": "Signal the skiff in",
+          "hint": "下次掷骰 +2 幸运加成",
+          "enHint": "Next roll +2 buff",
+          "effect": "lucky_buff_2"
+        },
+        {
+          "label": "换一张旧信号牌",
+          "enLabel": "Trade for the old signal card",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        }
+      ]
+    },
+    {
+      "id": "spare_lens",
+      "tileType": "lighthouse",
+      "icon": "🗼",
+      "title": "纸包旧透镜",
+      "enTitle": "Lens in Brown Paper",
+      "story": "换下的透镜裹在褐纸里，厨子借走纸包上的麻绳帮守塔人扎紧工具箱。",
+      "enStory": "The lens is wrapped in brown paper. The chef borrows its twine to tie up the keeper's toolbox.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "帮着试亮新透镜",
+          "enLabel": "Help test the new lens",
+          "hint": "下次掷骰 +2 幸运加成",
+          "enHint": "Next roll +2 buff",
+          "effect": "lucky_buff_2"
+        },
+        {
+          "label": "跟守塔人换旧透镜",
+          "enLabel": "Trade for the old lens",
+          "hint": "图鉴 + 8 金币，集齐后改得 28 金币",
+          "enHint": "Relic + 8 coins, or 28 coins if the collection is complete",
+          "effect": "relic_plus_coins"
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "tileType": "market",
+      "icon": "🏮",
+      "title": "海上浮市小摊",
+      "enTitle": "Floating Sea Market",
+      "story": "几艘挂着暖黄灯笼的木筏聚在一起，摊主摆出了稀奇玩意和热腾腾的鱼汤。",
+      "enStory": "Lantern-lit rafts gather in calm water, trading curios and hot broth.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "花 15 金币淘一件奇物",
+          "enLabel": "Buy curio (15 coins)",
+          "hint": "花 15 金币换图鉴，集齐时改换 20 金币；钱不够则下次掷骰 +1",
+          "enHint": "Pay 15 coins for a relic, or receive 20 coins if the collection is complete. Short on coins? Next roll +1",
+          "effect": "buy_relic"
+        },
+        {
+          "label": "喝碗免费热鱼汤",
+          "enLabel": "Free hot broth",
+          "hint": "+12 金币并获下次 +1 骰子",
+          "enHint": "+12 coins & +1 next roll",
+          "effect": "soup_buff"
+        }
+      ]
+    },
+    {
+      "id": "tick_tock_raft",
+      "tileType": "market",
+      "icon": "🏮",
+      "title": "摆钟木筏",
+      "enTitle": "Clockmaker's Raft",
+      "story": "矮脚架上的铜钟随修钟铺的木筏摇晃，隔壁正在分南瓜汤。",
+      "enStory": "A brass clock rocks by the raft's repair bench. Next door, someone is ladling pumpkin soup.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "花 15 金币淘件旧物",
+          "enLabel": "Browse for a curio for 15 coins",
+          "hint": "花 15 金币换图鉴，集齐时改换 20 金币；钱不够则下次掷骰 +1",
+          "enHint": "Pay 15 coins for a relic, or receive 20 coins if the collection is complete. Short on coins? Next roll +1",
+          "effect": "buy_relic"
+        },
+        {
+          "label": "端一碗南瓜汤",
+          "enLabel": "Have a bowl of pumpkin soup",
+          "hint": "+12 金币并获下次 +1 骰子",
+          "enHint": "+12 coins & +1 next roll",
+          "effect": "soup_buff"
+        }
+      ]
+    },
+    {
+      "id": "scallion_fritters",
+      "tileType": "market",
+      "icon": "🏮",
+      "title": "葱饼摊",
+      "enTitle": "Scallion Fritter Stall",
+      "story": "铁锅边摞着刚出锅的薄饼，厨子指了指热青菜汤，又指了指隔壁的杂货匣。",
+      "enStory": "Fresh fritters sit by the iron pan. The chef points out the hot greens soup and the curio box next door.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "花 15 金币翻翻杂货匣",
+          "enLabel": "Browse the curio box for 15 coins",
+          "hint": "花 15 金币换图鉴，集齐时改换 20 金币；钱不够则下次掷骰 +1",
+          "enHint": "Pay 15 coins for a relic, or receive 20 coins if the collection is complete. Short on coins? Next roll +1",
+          "effect": "buy_relic"
+        },
+        {
+          "label": "坐下喝碗青菜汤",
+          "enLabel": "Sit down for greens soup",
+          "hint": "+12 金币并获下次 +1 骰子",
+          "enHint": "+12 coins & +1 next roll",
+          "effect": "soup_buff"
+        }
+      ]
+    },
+    {
+      "id": "secondhand_pulleys",
+      "tileType": "market",
+      "icon": "🏮",
+      "title": "二手滑轮",
+      "enTitle": "Secondhand Pulleys",
+      "story": "教练教孩子们用双滑轮吊起空桶，摊主摆好旧货，又煮了一锅豆汤。",
+      "enStory": "The coach shows the children how to lift a bucket with two pulleys. The vendor lays out her secondhand stock and puts on bean soup.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "花 15 金币挑一件旧货",
+          "enLabel": "Pick a curio for 15 coins",
+          "hint": "花 15 金币换图鉴，集齐时改换 20 金币；钱不够则下次掷骰 +1",
+          "enHint": "Pay 15 coins for a relic, or receive 20 coins if the collection is complete. Short on coins? Next roll +1",
+          "effect": "buy_relic"
+        },
+        {
+          "label": "跟大家喝碗豆汤",
+          "enLabel": "Join the others for bean soup",
+          "hint": "+12 金币并获下次 +1 骰子",
+          "enHint": "+12 coins & +1 next roll",
+          "effect": "soup_buff"
+        }
+      ]
+    },
+    {
+      "id": "umbrella_barter",
+      "tileType": "market",
+      "icon": "🏮",
+      "title": "翻面的旧伞",
+      "enTitle": "Inside-Out Umbrella",
+      "story": "摊主拿翻过来的大伞盛杂货，伞柄上挂着汤牌，厨子闻出锅里有玉米。",
+      "enStory": "A trader displays her wares in an upturned umbrella. The soup sign hangs from the handle. The chef smells corn in the pot.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "花 15 金币逛伞摊",
+          "enLabel": "Shop the umbrella stall for 15 coins",
+          "hint": "花 15 金币换图鉴，集齐时改换 20 金币；钱不够则下次掷骰 +1",
+          "enHint": "Pay 15 coins for a relic, or receive 20 coins if the collection is complete. Short on coins? Next roll +1",
+          "effect": "buy_relic"
+        },
+        {
+          "label": "尝一碗玉米浓汤",
+          "enLabel": "Try a bowl of corn chowder",
+          "hint": "+12 金币并获下次 +1 骰子",
+          "enHint": "+12 coins & +1 next roll",
+          "effect": "soup_buff"
+        }
+      ]
+    },
+    {
+      "id": "storm",
+      "tileType": "storm",
+      "icon": "⛈️",
+      "title": "一阵清爽阵雨",
+      "enTitle": "Passing Sea Squall",
+      "story": "远方飘来一片雨云，风浪大了一点，但云层后已经透出彩虹。",
+      "enStory": "A brisk raincloud sweeps by, with a bright rainbow peeking behind it.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "迎风破浪穿过去",
+          "enLabel": "Sail straight through",
+          "hint": "额外前行 2 格 + 20 金币",
+          "enHint": "+2 spaces & +20 coins",
+          "effect": "brave_storm"
+        },
+        {
+          "label": "稳稳绕开雨云",
+          "enLabel": "Steer around calmly",
+          "hint": "+14 金币与下次 +1 骰子",
+          "enHint": "+14 coins & +1 next roll",
+          "effect": "calm_storm"
+        }
+      ]
+    },
+    {
+      "id": "rain_on_canvas",
+      "tileType": "storm",
+      "icon": "⛈️",
+      "title": "帆布鼓点",
+      "enTitle": "Rain on Canvas",
+      "story": "雨点敲着遮棚，教练收紧了最后一段棚绳，雨里和雨外都看得见航标。",
+      "enStory": "Rain drums on the awning as the coach pulls the last line taut. Both routes have visible markers.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "沿水标走短线",
+          "enLabel": "Take the marked shortcut",
+          "hint": "额外前行 2 格 + 20 金币",
+          "enHint": "+2 spaces & +20 coins",
+          "effect": "brave_storm"
+        },
+        {
+          "label": "沿外侧水标慢走",
+          "enLabel": "Follow the outer markers",
+          "hint": "+14 金币与下次 +1 骰子",
+          "enHint": "+14 coins & +1 next roll",
+          "effect": "calm_storm"
+        }
+      ]
+    },
+    {
+      "id": "cup_in_the_rack",
+      "tileType": "storm",
+      "icon": "⛈️",
+      "title": "杯架响了",
+      "enTitle": "Cup in the Rack",
+      "story": "一排瓷杯随浪轻碰，厨子把洗碗布塞进杯架，前面有条穿过小阵雨的近路。",
+      "enStory": "The cups clink in the swell. The chef tucks a towel into the rack. A shortcut leads through a brief shower.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "走小阵雨里的近路",
+          "enLabel": "Take the shortcut through the shower",
+          "hint": "额外前行 2 格 + 20 金币",
+          "enHint": "+2 spaces & +20 coins",
+          "effect": "brave_storm"
+        },
+        {
+          "label": "绕到干燥一侧",
+          "enLabel": "Go around on the dry side",
+          "hint": "+14 金币与下次 +1 骰子",
+          "enHint": "+14 coins & +1 next roll",
+          "effect": "calm_storm"
+        }
+      ]
+    },
+    {
+      "id": "rainbow_notch",
+      "tileType": "storm",
+      "icon": "⛈️",
+      "title": "虹下缺口",
+      "enTitle": "Rainbow Gap",
+      "story": "彩虹下面露出一小段亮水，船长比对浮标，近道和外侧都能避开暗礁。",
+      "enStory": "Bright water opens under the rainbow. The captain checks the buoys. Both routes clear the reef.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "从亮水缺口穿过",
+          "enLabel": "Cross through the bright gap",
+          "hint": "额外前行 2 格 + 20 金币",
+          "enHint": "+2 spaces & +20 coins",
+          "effect": "brave_storm"
+        },
+        {
+          "label": "走礁外宽水道",
+          "enLabel": "Take the broad channel outside the reef",
+          "hint": "+14 金币与下次 +1 骰子",
+          "enHint": "+14 coins & +1 next roll",
+          "effect": "calm_storm"
+        }
+      ]
+    },
+    {
+      "id": "loose_buckle",
+      "tileType": "storm",
+      "icon": "⛈️",
+      "title": "松开的卡扣",
+      "enTitle": "Loose Buckle",
+      "story": "侧风吹得收纳盒的扣子直跳，教练把卡扣合紧，指给你看短阵雨的边界。",
+      "enStory": "A crosswind rattles the storage buckle. The coach clips it shut and points out the edge of the shower.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "趁阵雨掠过走近路",
+          "enLabel": "Take the shortcut as the shower passes",
+          "hint": "额外前行 2 格 + 20 金币",
+          "enHint": "+2 spaces & +20 coins",
+          "effect": "brave_storm"
+        },
+        {
+          "label": "在雨线外继续航行",
+          "enLabel": "Keep sailing outside the rain line",
+          "hint": "+14 金币与下次 +1 骰子",
+          "enHint": "+14 coins & +1 next roll",
+          "effect": "calm_storm"
+        }
+      ]
+    },
+    {
+      "id": "port",
+      "tileType": "port",
+      "icon": "⚓",
+      "title": "抵达重要港湾！",
+      "enTitle": "Major Waypoint Reached!",
+      "story": "港口灯火通明，岸边钟声敲响，欢迎你这一段稳稳当当的真实航程。",
+      "enStory": "Harbor lanterns glow and the bell rings to welcome your steady voyage.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "领取港湾纪念印章",
+          "enLabel": "Claim harbor seal",
+          "hint": "图鉴 + 35 金币，集齐后改得 55 金币",
+          "enHint": "Relic + 35 coins, or 55 coins if the collection is complete",
+          "effect": "port_celebrate"
+        },
+        {
+          "label": "整备新航线再出发",
+          "enLabel": "Prep next leg",
+          "hint": "+25 金币 + 下次掷骰 +2",
+          "enHint": "+25 coins & +2 next roll",
+          "effect": "port_boost"
+        }
+      ]
+    },
+    {
+      "id": "signal_flags",
+      "tileType": "port",
+      "icon": "⚓",
+      "title": "旗语欢迎",
+      "enTitle": "Signal Flag Welcome",
+      "story": "岸上升起两面船长认得的旗：泊位空着，进港慢行。",
+      "enStory": "Two flags rise on the quay. The captain knows the signal: berth clear, approach slowly.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "领一枚旗语纪念印",
+          "enLabel": "Claim a signal flag seal",
+          "hint": "图鉴 + 35 金币，集齐后改得 55 金币",
+          "enHint": "Relic + 35 coins, or 55 coins if the collection is complete",
+          "effect": "port_celebrate"
+        },
+        {
+          "label": "抄下离港旗语",
+          "enLabel": "Copy the departure signals",
+          "hint": "+25 金币 + 下次掷骰 +2",
+          "enHint": "+25 coins & +2 next roll",
+          "effect": "port_boost"
+        }
+      ]
+    },
+    {
+      "id": "quayside_breakfast",
+      "tileType": "port",
+      "icon": "⚓",
+      "title": "晨码头早餐",
+      "enTitle": "Breakfast on the Quay",
+      "story": "缆绳才套上桩，厨子就听见早点摊在敲碗招呼。",
+      "enStory": "The rope is barely on the bollard when the chef hears the breakfast stall tapping bowls.",
+      "cameoRole": "chef",
+      "choices": [
+        {
+          "label": "盖一枚早市纪念章",
+          "enLabel": "Stamp the morning market seal",
+          "hint": "图鉴 + 35 金币，集齐后改得 55 金币",
+          "enHint": "Relic + 35 coins, or 55 coins if the collection is complete",
+          "effect": "port_celebrate"
+        },
+        {
+          "label": "为下一站备点干粮",
+          "enLabel": "Pack for the next leg",
+          "hint": "+25 金币 + 下次掷骰 +2",
+          "enHint": "+25 coins & +2 next roll",
+          "effect": "port_boost"
+        }
+      ]
+    },
+    {
+      "id": "long_gangway",
+      "tileType": "port",
+      "icon": "⚓",
+      "title": "加长跳板",
+      "enTitle": "Long Gangway",
+      "story": "港水退得比预想多，教练帮码头工换了一块较长的跳板。",
+      "enStory": "The harbor has ebbed farther than expected. The coach helps the dockhands put out a longer gangway.",
+      "cameoRole": "coach",
+      "choices": [
+        {
+          "label": "在岸上领航程印章",
+          "enLabel": "Claim the voyage seal ashore",
+          "hint": "图鉴 + 35 金币，集齐后改得 55 金币",
+          "enHint": "Relic + 35 coins, or 55 coins if the collection is complete",
+          "effect": "port_celebrate"
+        },
+        {
+          "label": "清点下段航程的缆绳",
+          "enLabel": "Check the lines for the next leg",
+          "hint": "+25 金币 + 下次掷骰 +2",
+          "enHint": "+25 coins & +2 next roll",
+          "effect": "port_boost"
+        }
+      ]
+    },
+    {
+      "id": "last_berth",
+      "tileType": "port",
+      "icon": "⚓",
+      "title": "夜班最后一泊",
+      "enTitle": "Night Watch Berth",
+      "story": "你进了夜班最后一个泊位，港务员提灯走来，手里夹着一张新潮汐表。",
+      "enStory": "You take the night watch's last berth. The harbormaster comes over with a lamp and a fresh tide table.",
+      "cameoRole": "captain",
+      "choices": [
+        {
+          "label": "在过夜簿上盖印",
+          "enLabel": "Stamp the overnight log",
+          "hint": "图鉴 + 35 金币，集齐后改得 55 金币",
+          "enHint": "Relic + 35 coins, or 55 coins if the collection is complete",
+          "effect": "port_celebrate"
+        },
+        {
+          "label": "取潮汐表安排离港",
+          "enLabel": "Plan departure with the tide table",
+          "hint": "+25 金币 + 下次掷骰 +2",
+          "enHint": "+25 coins & +2 next roll",
+          "effect": "port_boost"
+        }
+      ]
+    }
+  ],
+  "vessels": {
+    "starter_sloop": {
+      "displayName": {
+        "zh": "温柔小帆船",
+        "en": "Gentle Sloop"
+      },
+      "description": {
+        "zh": "一艘挂着柔光提灯的小帆船，陪你从启航港出发。",
+        "en": "A warm starter companion vessel with a soft lantern."
+      }
+    },
+    "dragon_prow": {
+      "displayName": {
+        "zh": "龙头战船",
+        "en": "Dragon Prow"
+      },
+      "description": {
+        "zh": "船身沿用早期航海款，昂起的龙头最抢眼。",
+        "en": "A bold dragon-prow companion vessel inspired by the legacy naval preset."
+      }
+    },
+    "ghost_lantern": {
+      "displayName": {
+        "zh": "幽灵灯船",
+        "en": "Ghost Lantern"
+      },
+      "description": {
+        "zh": "以早期幽灵船为原型，夜航时提灯静静发亮。",
+        "en": "A quiet night-sailing lantern vessel inspired by the legacy ghost ship."
+      }
+    },
+    "cloudblade_skiff": {
+      "displayName": {
+        "zh": "云剑小舟",
+        "en": "Cloudblade Skiff"
+      },
+      "description": {
+        "zh": "从早期飞剑款借来剑形船身，泛着云层般的亮光。",
+        "en": "A cloud-bright blade skiff inspired by the legacy flying sword preset."
+      }
+    },
+    "yinglong_ark": {
+      "displayName": {
+        "zh": "应龙灵舟",
+        "en": "Yinglong Ark"
+      },
+      "description": {
+        "zh": "以早期应龙款为原型，带着传说里的龙形船首。",
+        "en": "A mythic companion ark inspired by the legacy Yinglong preset."
+      }
+    }
+  }
+}

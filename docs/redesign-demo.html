@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健怡 · 重设计演示</title>
+<style>
+:root{
+  --sea:#0e2a3b; --sea2:#14394f; --sea3:#1d4d68;
+  --paper:#f4ecd8; --paper2:#fbf6e9; --ink:#23303a; --ink2:#5c6770;
+  --gold:#e0a63a; --coral:#e8654b; --mint:#4cb8a0;
+  --line:rgba(35,48,58,.12);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB",Inter,sans-serif;background:var(--sea);color:var(--ink);min-height:100vh;font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.app{display:grid;grid-template-columns:84px 1fr 340px;min-height:100vh}
+
+/* nav */
+nav{background:#0a1f2d;display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:6px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--gold);display:grid;place-items:center;font-size:24px;margin-bottom:18px}
+nav button{width:60px;padding:10px 0;border-radius:14px;color:#8fa9b8;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;transition:.15s}
+nav button span{font-size:22px}
+nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+nav button.on{background:var(--sea3);color:#fff}
+.spacer{flex:1}
+.coins{color:var(--gold);font-weight:700;font-size:14px;text-align:center}
+
+/* main */
+main{padding:32px 36px;overflow:auto;color:#fff;display:flex;flex-direction:column;gap:24px}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.top h1{font-size:30px;letter-spacing:-.01em}
+.top p{color:#9db6c4;margin-top:2px}
+.chip{background:rgba(255,255,255,.08);padding:8px 14px;border-radius:999px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.chip b{color:var(--gold)}
+
+.hero{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;background:linear-gradient(135deg,var(--sea2),var(--sea3));border-radius:26px;padding:28px 34px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(rgba(224,166,58,.25),transparent 70%)}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-size:44px;line-height:1}
+.ring .c small{color:#9db6c4;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:1}
+.stat{background:rgba(0,0,0,.2);border-radius:16px;padding:14px 16px}
+.stat small{color:#9db6c4;font-size:13px}
+.stat b{display:block;font-size:30px;line-height:1.2}
+.stat b i{font-size:14px;font-style:normal;color:#9db6c4;font-weight:400}
+.hero h2{font-size:15px;color:#9db6c4;font-weight:500;margin-bottom:12px;grid-column:2}
+
+h3{font-size:18px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.act{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:18px 12px;text-align:center;transition:.15s;position:relative}
+.act:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.act .e{font-size:32px;display:block;margin-bottom:6px}
+.act b{display:block;font-size:16px}
+.act small{color:var(--ink2);font-size:13px}
+.act.done:after{content:"✓";position:absolute;top:8px;right:10px;background:var(--mint);color:#fff;width:22px;height:22px;border-radius:50%;font-size:13px;display:grid;place-items:center}
+
+/* chart */
+.chart{background:var(--paper);border-radius:26px;padding:22px 26px;color:var(--ink)}
+.chart-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.seg{display:flex;background:rgba(35,48,58,.08);border-radius:999px;padding:3px}
+.seg button{padding:5px 14px;border-radius:999px;font-size:13px}
+.seg button.on{background:var(--sea);color:#fff}
+.chart svg{width:100%;height:auto;display:block}
+.ship{transition:transform .8s cubic-bezier(.5,0,.2,1)}
+
+/* right */
+aside{background:var(--paper2);color:var(--ink);padding:28px 24px;display:flex;flex-direction:column;gap:22px;overflow:auto}
+.dice{background:var(--sea);color:#fff;border-radius:var(--r);padding:18px;display:flex;align-items:center;gap:16px}
+.die{width:64px;height:64px;border-radius:16px;background:#fff;color:var(--sea);display:grid;place-items:center;font-size:32px;font-weight:800;flex-shrink:0}
+.die.roll{animation:sp .15s infinite}
+@keyframes sp{50%{transform:rotate(14deg) scale(.92)}}
+.dice p{font-size:14px;color:#9db6c4;margin-bottom:8px}
+.btn{background:var(--gold);color:#3a2a05;font-weight:700;padding:9px 18px;border-radius:12px;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.crew{display:flex;gap:10px}
+.crew button{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.crew button span{font-size:24px}
+.crew button.on{border-color:var(--sea3);background:#e9f1f5}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:15px}
+.bubble small{display:block;color:var(--ink2);margin-bottom:2px;font-size:12px}
+.log{display:flex;flex-direction:column}
+.log div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.log em{font-style:normal;color:var(--coral);font-weight:700}
+.log small{color:var(--ink2)}
+aside h3{font-size:15px;color:var(--ink2);font-weight:600;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:#fff;color:var(--ink);padding:12px 20px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:.3s;font-weight:600}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:1100px){.app{grid-template-columns:76px 1fr}aside{display:none}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav>
+    <div class="logo">⚓</div>
+    <button class="on"><span>🏠</span>今日</button>
+    <button><span>🧭</span>航程</button>
+    <button><span>📖</span>日志</button>
+    <button><span>⛵</span>船坞</button>
+    <button><span>🏺</span>图鉴</button>
+    <div class="spacer"></div>
+    <div class="coins">🪙 <span id="coins">128</span></div>
+    <button><span>⚙️</span>设置</button>
+  </nav>
+
+  <main>
+    <div class="top">
+      <div><h1>早上好，船长</h1><p>12月3日 · 第 47 天 · 顺风 1 点</p></div>
+      <div class="chip">🔥 连航 <b id="streak">12</b> 天</div>
+    </div>
+
+    <section class="hero">
+      <div class="ring">
+        <svg width="170" height="170"><circle cx="85" cy="85" r="72" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/>
+          <circle id="arc" cx="85" cy="85" r="72" fill="none" stroke="#e0a63a" stroke-width="14" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" style="transition:.6s"/></svg>
+        <div class="c"><b id="pct">0%</b><small>今日完成</small></div>
+      </div>
+      <div>
+        <h2 style="grid-column:auto">本章 · 第三章 · 14 天</h2>
+        <div class="stats">
+          <div class="stat"><small>总航程</small><b id="pos">47<i> / 120 海里</i></b></div>
+          <div class="stat"><small>本章进度</small><b>9<i> / 14 天</i></b></div>
+          <div class="stat"><small>体重</small><b>68.4<i> kg</i></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>今日打卡</h3>
+      <div class="grid" id="acts"></div>
+    </section>
+
+    <section class="chart">
+      <div class="chart-h"><h3 style="margin:0">航行海图</h3>
+        <div class="seg"><button class="on">14 天</button><button>30 天</button></div></div>
+      <svg viewBox="0 0 800 220" id="map">
+        <defs><pattern id="w" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 q10 -8 20 0 t20 0" fill="none" stroke="#2b6b8a" stroke-opacity=".25"/></pattern></defs>
+        <rect width="800" height="220" rx="16" fill="#d7e6e8"/><rect width="800" height="220" rx="16" fill="url(#w)"/>
+        <path id="route" d="M40 150 C140 60 220 200 320 120 S500 40 600 110 S720 150 764 70" fill="none" stroke="#23303a" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path id="done" fill="none" stroke="#e8654b" stroke-width="4" stroke-linecap="round"/>
+        <g id="ports"></g>
+        <g class="ship" id="ship"><text font-size="30" text-anchor="middle" y="8">⛵</text></g>
+      </svg>
+    </section>
+  </main>
+
+  <aside>
+    <div class="dice">
+      <div class="die" id="die">?</div>
+      <div><p id="dp">完成打卡后可掷骰</p><button class="btn" id="roll" disabled>掷骰前进</button></div>
+    </div>
+
+    <div>
+      <h3>船员</h3>
+      <div class="crew">
+        <button class="on"><span>🧑‍✈️</span>船长</button>
+        <button><span>💪</span>教练</button>
+        <button><span>🍲</span>厨子</button>
+        <button><span>🦜</span>搭子</button>
+      </div>
+      <div class="bubble" style="margin-top:12px"><small>船长</small>今天海况不错。先吃点正经早餐，再动一动，骰子自然会眷顾你。</div>
+    </div>
+
+    <div>
+      <h3>最近航程</h3>
+      <div class="log" id="log">
+        <div><span>昨天 · 轻度训练</span><em>+4</em></div>
+        <div><span>昨天 · 午餐</span><small>已记录</small></div>
+        <div><span>周一 · 休息</span><small>顺风 +1</small></div>
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const acts=[["🍳","餐食","记一餐"],["🚶","活动","步行/通勤"],["🏋️","训练","轻度·常规·完整"],["😴","休息","保留连航"],["⚖️","体重","称一称"]];
+const done=new Set(); let pos=47, coins=128, streak=12, rolled=false;
+const $=id=>document.getElementById(id);
+const acts$=$("acts");
+acts.forEach(([e,n,s],i)=>{const b=document.createElement("button");b.className="act";b.innerHTML=`<span class="e">${e}</span><b>${n}</b><small>${s}</small>`;
+  b.onclick=()=>{if(done.has(i))return;done.add(i);b.classList.add("done");update();toast(`${n}已记录`);
+    const l=document.createElement("div");l.innerHTML=`<span>今天 · ${n}</span><small>已记录</small>`;$("log").prepend(l)};
+  acts$.append(b)});
+
+function update(){
+  const p=Math.round(done.size/acts.length*100);$("pct").textContent=p+"%";
+  $("arc").style.strokeDashoffset=452.4*(1-p/100);
+  const ok=done.size>=2&&!rolled;$("roll").disabled=!ok;
+  $("dp").textContent=rolled?"今天已掷骰":ok?"可以掷骰了！":"至少完成 2 项打卡后可掷骰";
+}
+$("roll").onclick=()=>{const d=$("die");d.classList.add("roll");$("roll").disabled=true;
+  setTimeout(()=>{d.classList.remove("roll");const n=1+Math.floor(Math.random()*6);d.textContent=n;rolled=true;
+    pos=Math.min(120,pos+n);coins+=n*2;streak++;$("pos").innerHTML=`${pos}<i> / 120 海里</i>`;$("coins").textContent=coins;$("streak").textContent=streak;
+    moveShip();update();toast(`前进 ${n} 海里，+${n*2} 金币`)},900)};
+
+const route=$("route"),len=route.getTotalLength();
+[0,.25,.5,.75,1].forEach((t,i)=>{const pt=route.getPointAtLength(len*t);
+  $("ports").insertAdjacentHTML("beforeend",`<circle cx="${pt.x}" cy="${pt.y}" r="7" fill="#fbf6e9" stroke="#23303a" stroke-width="2"/><text x="${pt.x}" y="${pt.y+26}" text-anchor="middle" font-size="13" fill="#5c6770">${[0,30,60,90,120][i]}</text>`)});
+function moveShip(){const t=pos/120,pt=route.getPointAtLength(len*t);
+  $("ship").style.transform=`translate(${pt.x}px,${pt.y-14}px)`;
+  const pts=[];for(let i=0;i<=40;i++){const q=route.getPointAtLength(len*t*i/40);pts.push((i?"L":"M")+q.x+" "+q.y)}
+  $("done").setAttribute("d",pts.join(" "))}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800)}
+moveShip();update();
+</script>
+</body>
+</html>

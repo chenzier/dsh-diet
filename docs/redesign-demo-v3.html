@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健怡 · 重设计演示 v3</title>
+<style>
+:root{
+  --navy:#10283b; --navy2:#173a54; --deep:#0b1c2b;
+  --paper:#f3e9d2; --paper2:#fbf5e6; --paper3:#e8dcc0;
+  --ink:#1d2a35; --ink2:#5d6670; --ink3:#8d8571;
+  --brass:#b5832f; --brass2:#d8a850; --coral:#d4553e; --teal:#2c7a80; --sage:#6f8f5e;
+  --line:rgba(29,42,53,.14);
+  --serif:"Songti SC","Noto Serif SC","STSong",Georgia,serif;
+  --sans:-apple-system,"PingFang SC","Hiragino Sans GB",Inter,sans-serif;
+  --paperTex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--deep);overflow:hidden;
+  background-image:radial-gradient(circle at 20% 0,#1b4560 0,transparent 55%),radial-gradient(circle at 100% 100%,#14374d 0,transparent 50%)}
+button,textarea,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.app{height:100vh;display:grid;grid-template-columns:92px minmax(0,1fr) 372px;gap:18px;padding:18px}
+.lbl{font-size:11px;letter-spacing:.22em;color:var(--ink3);font-weight:600}
+
+/* left rail */
+nav{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;color:#9fb6c4}
+.brand{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px;background:radial-gradient(circle at 35% 30%,var(--brass2),var(--brass));color:var(--deep);box-shadow:0 0 0 3px var(--deep),0 0 0 4px var(--brass2),0 8px 20px rgba(0,0,0,.4)}
+.brand svg{width:26px;height:26px;stroke-width:1.9}
+nav .n{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;font-size:11.5px;letter-spacing:.1em;border-radius:14px;position:relative;transition:.2s}
+nav .n:hover{color:#fff}
+nav .n.on{color:var(--paper)}
+nav .n.on:before{content:"";position:absolute;left:-18px;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--brass2)}
+nav .n.on svg{color:var(--brass2)}
+nav .sp{flex:1}
+.crewrail{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.cm{width:46px;height:46px;border-radius:50%;font-family:var(--serif);font-weight:700;font-size:19px;display:grid;place-items:center;color:var(--paper);position:relative;transition:.2s;opacity:.55;background:var(--c)}
+.cm:hover{opacity:1}
+.cm.on{opacity:1;box-shadow:0 0 0 2px var(--deep),0 0 0 4px var(--c)}
+.cm .tip{position:absolute;left:58px;white-space:nowrap;background:var(--paper);color:var(--ink);padding:4px 10px;border-radius:8px;font:12px var(--sans);pointer-events:none;opacity:0;transition:.15s;z-index:5}
+.cm:hover .tip{opacity:1}
+
+/* center sheet */
+.sheet{display:flex;flex-direction:column;min-height:0;border-radius:26px;overflow:hidden;background:var(--paper) var(--paperTex);box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.scene{position:relative;height:196px;flex-shrink:0;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.w1,.w2,.w3{transform-box:fill-box}
+.w1{animation:wv 26s linear infinite}.w2{animation:wv 18s linear infinite}.w3{animation:wv 12s linear infinite}
+@keyframes wv{to{transform:translateX(-1200px)}}
+.bob{animation:bob 4.5s ease-in-out infinite;transform-origin:center bottom;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(5px) rotate(1.4deg)}}
+.scene .tx{position:absolute;left:34px;top:30px;color:#fff;text-shadow:0 2px 14px rgba(10,30,50,.45)}
+.scene .tx small{font-size:12px;letter-spacing:.3em;opacity:.9}
+.scene .tx h1{font-family:var(--serif);font-size:34px;font-weight:800;letter-spacing:.04em;margin-top:6px}
+.scene .tx p{font-size:14px;margin-top:6px;opacity:.92}
+.stream{flex:1;min-height:0;overflow:auto;padding:26px 34px 10px;display:flex;flex-direction:column;gap:18px}
+.stream::-webkit-scrollbar{width:6px}.stream::-webkit-scrollbar-thumb{background:var(--paper3);border-radius:9px}
+.day{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.25em;color:var(--ink3);font-weight:600}
+.day:before,.day:after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;gap:12px;align-items:flex-start;max-width:86%;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.av{width:38px;height:38px;border-radius:50%;flex-shrink:0;font-family:var(--serif);font-weight:700;font-size:16px;display:grid;place-items:center;color:var(--paper);background:var(--c)}
+.who{font-size:11.5px;color:var(--ink3);margin-bottom:4px;letter-spacing:.08em}
+.row.me .who{text-align:right}
+.bub{padding:12px 16px;border-radius:4px 18px 18px 18px;background:var(--paper2);border:1px solid var(--line);font-size:15px;line-height:1.7;box-shadow:0 2px 0 rgba(29,42,53,.05)}
+.row.me .bub{border-radius:18px 4px 18px 18px;background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink3);margin:0 2px;animation:dt 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dt{40%{transform:translateY(-4px);opacity:.4}}
+
+/* extracted ledger slip */
+.slip{margin-top:10px;background:var(--paper2);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden;min-width:420px}
+.slip:before{content:"";position:absolute;inset:5px;border:1px dashed rgba(181,131,47,.45);border-radius:10px;pointer-events:none}
+.slip-h{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 8px}
+.slip-h b{font-family:var(--serif);font-size:15px;letter-spacing:.1em}
+.stamp{font-family:var(--serif);font-weight:800;font-size:13px;letter-spacing:.2em;padding:3px 10px;border:2px solid var(--brass);color:var(--brass);border-radius:6px;transform:rotate(-6deg);transition:.3s}
+.slip.ok .stamp{border-color:var(--coral);color:var(--coral);animation:st .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes st{from{transform:rotate(-20deg) scale(2);opacity:0}}
+.it{display:grid;grid-template-columns:34px 1fr auto auto;gap:12px;align-items:center;padding:10px 20px;border-top:1px solid var(--line);position:relative}
+.it .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.it .nm b{display:block;font-size:15px}
+.it .nm small{color:var(--ink3);font-size:12px}
+.qty{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.qty input{width:58px;padding:5px 6px;text-align:center;border:1px solid var(--line);border-radius:8px;background:#fff8;font-weight:600}
+.slip.ok .qty input{border-color:transparent;background:none;pointer-events:none}
+.kc{font-family:var(--serif);font-size:18px;font-weight:800;min-width:78px;text-align:right}
+.kc small{font-size:11px;font-family:var(--sans);font-weight:500;color:var(--ink3);margin-left:2px}
+.kc.neg{color:var(--teal)}
+.slip-f{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 20px 16px;border-top:1px solid var(--line)}
+.slip-f span{font-size:12.5px;color:var(--ink2)}
+.btn{padding:9px 20px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.06em;color:#fff;background:linear-gradient(180deg,var(--brass2),var(--brass));box-shadow:0 3px 0 #8a6220,0 8px 16px -6px rgba(0,0,0,.4);transition:.15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6220}
+.btn.ghost{background:none;color:var(--ink2);box-shadow:none;border:1px solid var(--line)}
+.slip.ok .slip-f .btn{display:none}
+
+.compose{padding:10px 26px 22px;flex-shrink:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:5px 12px;border-radius:999px;font-size:12.5px;color:var(--ink2);border:1px solid var(--line);background:#fff6;transition:.15s}
+.chip:hover{border-color:var(--brass);color:var(--brass);background:#fff}
+.box{display:flex;gap:12px;align-items:flex-end;padding:10px 10px 10px 20px;border-radius:22px;background:var(--paper2);border:1.5px solid var(--brass);box-shadow:0 0 0 4px rgba(181,131,47,.12),0 10px 24px -14px rgba(0,0,0,.4)}
+.box textarea{flex:1;border:0;background:none;resize:none;outline:none;font-size:15.5px;line-height:1.6;padding:6px 0;max-height:110px}
+.box textarea::placeholder{color:var(--ink3)}
+.send{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,var(--navy2),var(--navy));box-shadow:0 3px 0 #06121c;flex-shrink:0}
+.send:active{transform:translateY(2px);box-shadow:none}
+
+/* right */
+aside{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto}
+aside::-webkit-scrollbar{width:0}
+.card{background:var(--paper) var(--paperTex);border-radius:22px;padding:18px 20px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);position:relative}
+.card h2{font-family:var(--serif);font-size:17px;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.card h2 small{font-family:var(--sans);font-size:12px;color:var(--ink3);letter-spacing:.04em;font-weight:400}
+.g{margin-bottom:13px}
+.g-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.g-top b{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.g-top b i{font-style:normal;font-family:var(--sans);font-size:12px;color:var(--ink3);font-weight:400}
+.track{height:10px;border-radius:9px;background:rgba(29,42,53,.1);position:relative;overflow:hidden}
+.track span{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--c);transition:width .9s cubic-bezier(.3,.8,.2,1);background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.28) 0 6px,transparent 6px 12px)}
+.wt{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink2)}
+.wt b{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#cfe0d8}
+.map svg{display:block;width:100%;height:auto}
+.ship{transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.roll{display:flex;gap:16px;align-items:center;margin-top:14px}
+.die{width:68px;height:68px;border-radius:16px;background:var(--paper2);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:34px;box-shadow:4px 4px 0 var(--ink);flex-shrink:0}
+.die.go{animation:sp .14s infinite}
+@keyframes sp{50%{transform:rotate(14deg) scale(.92)}}
+.roll p{font-size:13px;color:var(--ink2);margin-bottom:8px;line-height:1.5}
+.btn:disabled{background:var(--paper3);color:var(--ink3);box-shadow:none;cursor:not-allowed;transform:none}
+.entries .e{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.entries .e:last-child{border:0}
+.entries .e time{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.entries .e em{font-style:normal;font-family:var(--serif);font-weight:700}
+.entries .e em.neg{color:var(--teal)}
+.empty{font-size:13px;color:var(--ink3);text-align:center;padding:10px 0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--paper);padding:11px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-weight:600;font-size:14px;transition:.35s;z-index:9;border:1.5px solid var(--brass)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:1250px){.app{grid-template-columns:92px 1fr}aside{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0014 0M3 13h4M17 13h4M8.5 10h7"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 8h6"/></symbol>
+  <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="meal" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 002 2v8M7 3v6M4 3v6a3 3 0 003 3M17 21V3c-3 1-4 4-4 8h4"/></symbol>
+  <symbol id="run" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M9 21l2-6-2-3 2-5 4 3 3 1M11 15l4 2 1 4M8 11l-2 3"/></symbol>
+  <symbol id="scale" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a5 4 0 018 0M12 9l2-2"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <nav>
+    <div class="brand"><svg class="i"><use href="#anchor"/></svg></div>
+    <button class="n on"><svg class="i"><use href="#chat"/></svg>航海记</button>
+    <button class="n"><svg class="i"><use href="#compass"/></svg>航程</button>
+    <button class="n"><svg class="i"><use href="#book"/></svg>日志</button>
+    <button class="n"><svg class="i"><use href="#anchor"/></svg>船坞</button>
+    <button class="n"><svg class="i"><use href="#gem"/></svg>图鉴</button>
+    <div class="crewrail" id="crewrail"></div>
+    <div class="sp"></div>
+    <button class="n"><svg class="i"><use href="#gear"/></svg>设置</button>
+  </nav>
+
+  <section class="sheet">
+    <div class="scene" id="scene">
+      <div class="tx"><small id="dateline"></small><h1 id="greet">早上好，船长</h1><p>说一句话就行，吃了什么、练了多久，船员替你记。</p></div>
+    </div>
+    <div class="stream" id="stream"><div class="day">今 日</div></div>
+    <div class="compose">
+      <div class="chips" id="chips"></div>
+      <div class="box">
+        <textarea id="inp" rows="1" placeholder="例如：中午吃了一碗牛肉面加一个鸡蛋，下午跑了5公里…"></textarea>
+        <button class="send" id="send"><svg class="i" style="width:22px;height:22px;stroke-width:2.2"><use href="#send"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>今日账本<small id="net"></small></h2>
+      <div class="g" style="--c:#d4553e"><div class="g-top"><span>摄入热量</span><b id="v-in">0<i> / 1800 kcal</i></b></div><div class="track"><span id="t-in" style="width:0"></span></div></div>
+      <div class="g" style="--c:#6f8f5e"><div class="g-top"><span>蛋白质</span><b id="v-pr">0<i> / 90 g</i></b></div><div class="track"><span id="t-pr" style="width:0"></span></div></div>
+      <div class="g" style="--c:#2c7a80"><div class="g-top"><span>运动时长</span><b id="v-mv">0<i> / 40 min</i></b></div><div class="track"><span id="t-mv" style="width:0"></span></div></div>
+      <div class="wt"><span>最新体重</span><b id="v-wt">68.4<i style="font-style:normal;font-family:var(--sans);font-size:12px;color:var(--ink3)"> kg</i></b></div>
+    </div>
+
+    <div class="card">
+      <h2>航行海图<small id="posl">47 / 120 海里</small></h2>
+      <div class="map"><svg viewBox="0 0 400 190" id="map">
+        <defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v8" stroke="#2c7a80" stroke-opacity=".12"/></pattern></defs>
+        <rect width="400" height="190" fill="#cfe0d8"/><rect width="400" height="190" fill="url(#hat)"/>
+        <path d="M300 118c20-18 52-14 66 4s6 40-18 46-56 2-62-16 0-24 14-34z" fill="#e7dcb8" stroke="#b5832f" stroke-width="1.2"/>
+        <path d="M40 30c14-10 34-10 44 2s2 26-14 28-34-4-38-14 0-10 8-16z" fill="#e7dcb8" stroke="#b5832f" stroke-width="1.2"/>
+        <path id="route" d="M30 150 C80 70 130 170 190 105 S280 40 330 80 360 110 372 60" fill="none" stroke="#10283b" stroke-opacity=".35" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+        <path id="done" fill="none" stroke="#d4553e" stroke-width="3" stroke-linecap="round"/>
+        <g id="ports"></g>
+        <g transform="translate(350 28)" stroke="#10283b" fill="none" stroke-width="1"><circle r="15"/><path d="M0-19V19M-19 0H19" stroke-opacity=".5"/><path d="M0-17l4 13-4-3-4 3zM0 17l4-13-4 3-4-3z" fill="#d4553e" stroke="none"/><text y="-22" font-size="8" text-anchor="middle" fill="#10283b" stroke="none">N</text></g>
+        <g class="ship" id="ship"><g transform="translate(0,-6)"><path d="M-10 4h20l-4 7h-12z" fill="#10283b"/><path d="M0-15v19" stroke="#10283b" stroke-width="1.4"/><path d="M1.5-14l9 14h-9z" fill="#fbf5e6" stroke="#10283b" stroke-width=".8"/><path d="M-1.5-9l-7 9h7z" fill="#e8dcc0" stroke="#10283b" stroke-width=".8"/><path d="M0-15l6 2-6 2z" fill="#d4553e"/></g></g>
+      </svg></div>
+      <div class="roll">
+        <div class="die" id="die">?</div>
+        <div><p id="rp">记入日志可获得骰子</p><button class="btn" id="roll" disabled>掷骰前进</button></div>
+      </div>
+    </div>
+
+    <div class="card entries">
+      <h2>今日记录<small id="ec"></small></h2>
+      <div id="elist"><div class="empty">还没有记录</div></div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+/* ---------- scene ---------- */
+function wave(amp,per,y,ph){let d=`M0 ${y}`;for(let x=0;x<=2400;x+=10)d+=` L${x} ${(y+Math.sin((x/per+ph)*Math.PI*2)*amp).toFixed(1)}`;return d+` L2400 200 L0 200Z`}
+$("scene").insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 1200 196" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27506b"/><stop offset=".55" stop-color="#e0a464"/><stop offset="1" stop-color="#f6d9a0"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="196" fill="url(#sky)"/>
+<circle cx="900" cy="130" r="120" fill="url(#sun)"/><circle cx="900" cy="130" r="38" fill="#fff0c6"/>
+<path d="M700 140l60-26 40 14 50-30 70 30 60-18 90 30z" fill="#35607a" opacity=".55"/>
+<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M560 44q9-9 18 0q9-9 18 0"/><path d="M620 70q7-7 14 0q7-7 14 0"/><path d="M500 80q6-6 12 0q6-6 12 0"/></g>
+<g class="w1"><path d="${wave(5,600,138,0)}" fill="#3a7c91" opacity=".9"/></g>
+<g class="bob"><g transform="translate(240 70)"><path d="M0 62h118l-18 26H20z" fill="#10283b"/><path d="M0 62h118" stroke="#b5832f" stroke-width="3"/><path d="M58 0v62" stroke="#3a2a14" stroke-width="3"/><path d="M62 4c30 14 44 32 50 54H62z" fill="#fbf5e6"/><path d="M54 14c-20 10-32 26-36 44h36z" fill="#eadbb8"/><path d="M58 0l22 6-22 6z" fill="#d4553e"/><circle cx="62" cy="40" r="7" fill="none" stroke="#b5832f" stroke-width="2"/></g></g>
+<g class="w2"><path d="${wave(6,400,152,.3)}" fill="#26607a"/></g>
+<g class="w3"><path d="${wave(7,300,168,.6)}" fill="#173a54"/></g>
+</svg>`);
+/* ---------- state ---------- */
+const crews={cap:{n:"船长",c:"#10283b",ch:"长"},coach:{n:"健身教练",c:"#c4553a",ch:"练"},cook:{n:"营养厨子",c:"#6f8f5e",ch:"厨"}};
+let crew="cap",entries=[],pos=47,rolls=0,idc=0,lastWt=68.4;
+const goal={in:1800,pr:90,mv:40};
+Object.entries(crews).forEach(([k,v])=>{const b=document.createElement("button");b.className="cm"+(k===crew?" on":"");b.style.setProperty("--c",v.c);b.innerHTML=`${v.ch}<span class="tip">${v.n}</span>`;
+  b.onclick=()=>{crew=k;document.querySelectorAll(".cm").forEach(x=>x.classList.remove("on"));b.classList.add("on")};$("crewrail").append(b)});
+const d=new Date();$("dateline").textContent=`${d.getMonth()+1} 月 ${d.getDate()} 日 · 第 47 天 · 第三章`;
+$("greet").textContent=d.getHours()<11?"早上好，船长":d.getHours()<18?"下午好，船长":"晚上好，船长";
+/* ---------- parser (mock of the AI extraction) ---------- */
+const FOOD={米饭:["碗",230,5],面条:["碗",350,12],牛肉面:["碗",550,22],拉面:["碗",520,20],米线:["碗",480,15],馒头:["个",220,7],包子:["个",200,7],鸡蛋:["个",75,6],牛奶:["杯",150,8],豆浆:["杯",90,7],酸奶:["杯",130,6],燕麦:["碗",180,6],面包:["片",80,3],吐司:["片",80,3],鸡胸肉:["份",165,31],牛排:["份",270,26],沙拉:["份",160,5],苹果:["个",80,.4],香蕉:["根",90,1],咖啡:["杯",5,0],拿铁:["杯",150,7],奶茶:["杯",380,3],可乐:["瓶",140,0],汉堡:["个",500,25],炸鸡:["块",250,15],薯条:["份",320,4],披萨:["片",280,12],火锅:["份",800,40],饺子:["个",45,2],红薯:["个",130,2],玉米:["根",130,4],蛋白粉:["勺",120,24],三明治:["个",300,14],麻辣烫:["份",550,22],盖饭:["份",650,25],炒饭:["份",600,15],粥:["碗",120,3],蔬菜:["份",50,2],西兰花:["份",55,4],鱼:["份",200,22],虾:["份",120,22],豆腐:["块",80,8],啤酒:["瓶",150,1]};
+const EX={慢跑:9,跑步:10,快走:5,步行:4.5,散步:4,游泳:9,骑行:7,骑车:7,力量训练:6,撸铁:6,举铁:6,健身:6,深蹲:6,俯卧撑:6,瑜伽:3.5,跳绳:12,HIIT:11,篮球:8,羽毛球:6,爬山:7};
+const PACE={跑步:6,慢跑:6.5,快走:10,步行:12,散步:14,骑行:3.5,骑车:3.5,游泳:20};
+const CN={零:0,一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,半:.5};
+function num(s){if(!s)return 1;if(/^[\d.]+$/.test(s))return parseFloat(s);if(s==="十")return 10;if(s.includes("十")){const[a,b]=s.split("十");return(a?CN[a]:1)*10+(b?CN[b]:0)}return s.length===2&&s[0]==="半"?.5:CN[s]??1}
+const fkeys=Object.keys(FOOD).sort((a,b)=>b.length-a.length);
+function parse(text){
+  const out=[];let rest=text;const items=[];
+  const NUM="([零一二两三四五六七八九十半\\d.]+)?";const UNIT="(个|碗|杯|片|份|块|根|只|盘|袋|瓶|串|勺|粒)?";
+  fkeys.forEach(k=>{const re=new RegExp(NUM+"\\s*"+UNIT+"\\s*(?:的)?"+k,"g");
+    rest=rest.replace(re,(m,q,u)=>{const[du,kc,pr]=FOOD[k];items.push({idx:text.indexOf(m),type:"meal",name:k,qty:num(q),unit:u||du,per:kc,pp:pr,note:""});return " ".repeat(m.length)})});
+  items.sort((a,b)=>a.idx-b.idx);
+  const hr=new Date().getHours();let meal=/早(餐|饭|上)/.test(text)?"早餐":/(午餐|午饭|中午)/.test(text)?"午餐":/(晚餐|晚饭|晚上)/.test(text)?"晚餐":/(夜宵|宵夜)/.test(text)?"夜宵":hr<10?"早餐":hr<15?"午餐":hr<21?"晚餐":"夜宵";
+  items.forEach(i=>{i.note=meal;out.push(i)});
+  text.split(/[，,。；;、\n]|然后|之后|还有/).forEach(cl=>{
+    const k=Object.keys(EX).sort((a,b)=>b.length-a.length).find(x=>cl.includes(x));if(!k)return;
+    let min=null,note="";
+    let m=cl.match(/([零一二两三四五六七八九十半\d.]+)\s*个?半?\s*(小时|h)/);if(m){min=num(m[1])*60;if(/半/.test(cl.slice(m.index,m.index+m[0].length+2))&&!/半/.test(m[1]))min+=30}
+    if(min==null){m=cl.match(/([零一二两三四五六七八九十半\d.]+)\s*(分钟|分)/);if(m)min=num(m[1])}
+    const km=cl.match(/([\d.]+)\s*(公里|km|千米)/i);
+    if(km){note=`${km[1]} 公里`;if(min==null)min=parseFloat(km[1])*(PACE[k]||8)}
+    const st=cl.match(/(\d+)\s*步/);if(st&&min==null){min=parseInt(st[1])/100;note=`${st[1]} 步`}
+    if(min==null){min=30;note="未说明时长，按 30 分钟估算"}
+    out.push({idx:text.indexOf(cl),type:"ex",name:k,qty:Math.round(min),unit:"分钟",per:EX[k],pp:0,note});
+  });
+  const w=text.match(/体重\s*(?:是|为|：|:)?\s*([\d.]+)\s*(kg|公斤|斤)?/i)||text.match(/([\d.]+)\s*(kg|公斤)/i);
+  if(w){let v=parseFloat(w[1]);if(w[2]==="斤"||(v>100&&!w[2]))v/=2;out.push({type:"wt",name:"体重",qty:+v.toFixed(1),unit:"kg",per:0,pp:0,note:""})}
+  if(/休息|躺平|摸鱼|不练/.test(text)&&!out.some(o=>o.type==="ex"))out.push({type:"rest",name:"今天休息",qty:1,unit:"天",per:0,pp:0,note:"连航保留"});
+  return out;
+}
+const kcal=i=>Math.round(i.per*i.qty), pro=i=>+(i.pp*i.qty).toFixed(0);
+/* ---------- chat ---------- */
+const stream=$("stream");
+const scroll=()=>stream.scrollTo({top:stream.scrollHeight,behavior:"smooth"});
+function addMe(t){stream.insertAdjacentHTML("beforeend",`<div class="row me"><div><div class="who">我</div><div class="bub"></div></div></div>`);stream.lastElementChild.querySelector(".bub").textContent=t;scroll()}
+function addCrew(html){const c=crews[crew];const r=document.createElement("div");r.className="row";r.innerHTML=`<div class="av" style="--c:${c.c}">${c.ch}</div><div style="min-width:0"><div class="who">${c.n}</div><div class="bub">${html}</div></div>`;stream.append(r);scroll();return r}
+const ICON={meal:["#meal","#c4553a"],ex:["#run","#2c7a80"],wt:["#scale","#8a6220"],rest:["#moon","#5b5aa6"]};
+function slipHTML(items){return `<div class="slip"><div class="slip-h"><b>航海日志 · 草稿</b><span class="stamp">待确认</span></div>`+items.map((i,n)=>{const[ic,c]=ICON[i.type];
+  const showK=i.type==="meal"||i.type==="ex";
+  return `<div class="it" data-n="${n}" style="--c:${c}"><div class="ic"><svg class="i"><use href="${ic}"/></svg></div>
+   <div class="nm"><b>${i.type==="meal"?i.note+" · "+i.name:i.name}</b><small>${i.type==="meal"?"蛋白质 "+pro(i)+" g":i.note||""}</small></div>
+   <div class="qty">${i.type==="rest"?"":`<input type="number" step="${i.type==="wt"?.1:1}" min="0" value="${i.qty}">`}${i.unit}</div>
+   <div class="kc ${i.type==="ex"?"neg":""}">${showK?(i.type==="ex"?"−":"+")+kcal(i)+"<small>kcal</small>":""}</div></div>`}).join("")+
+  `<div class="slip-f"><span class="sum"></span><div style="display:flex;gap:8px"><button class="btn ghost no">放弃</button><button class="btn yes">记入日志</button></div></div></div>`}
+const REPLY={cap:["收到，我替你记下了。","明白，航海日志已经备好。"],coach:["不错，数据我整理好了。","动起来就是好事，记录如下。"],cook:["我来替你算一算。","吃得明白才走得远，看看这份账。"]};
+function tip(items){const ex=items.filter(i=>i.type==="ex"),ml=items.filter(i=>i.type==="meal");const kin=ml.reduce((s,i)=>s+kcal(i),0),pr=ml.reduce((s,i)=>s+pro(i),0);
+  if(crew==="cook"&&ml.length)return pr<20?"蛋白质有点少，晚上加点鸡胸肉、鱼或豆腐。":"蛋白质不错，记得配点蔬菜。";
+  if(crew==="coach"&&ex.length)return "运动之后 30 分钟内补一点蛋白质，恢复更快。";
+  if(crew==="coach"&&ml.length&&!ex.length)return "今天还没动，晚饭前走 20 分钟怎么样？";
+  if(kin>800)return "这一餐热量偏高，后面几餐可以清淡些。";
+  return ""}
+function send(){const t=$("inp").value.trim();if(!t)return;$("inp").value="";$("inp").style.height="";addMe(t);
+  const ty=addCrew('<span class="typing"><i></i><i></i><i></i></span>');
+  setTimeout(()=>{const items=parse(t);ty.remove();
+    if(!items.length){addCrew("这句话里我没找到吃喝或运动的信息。可以说说具体吃了什么、练了多久，比如“早上一杯豆浆两个包子，走路40分钟”。");return}
+    const r=addCrew(`${REPLY[crew][Math.floor(Math.random()*2)]}${tip(items)?" "+tip(items):""}${slipHTML(items)}`);const slip=r.querySelector(".slip");
+    const sum=()=>{const k=items.filter(i=>i.type==="meal").reduce((s,i)=>s+kcal(i),0),b=items.filter(i=>i.type==="ex").reduce((s,i)=>s+kcal(i),0);
+      slip.querySelector(".sum").textContent=[k?`摄入约 ${k} kcal`:"",b?`消耗约 ${b} kcal`:""].filter(Boolean).join("　·　")||"　"};sum();
+    slip.querySelectorAll(".it").forEach(row=>{const i=items[row.dataset.n],inp=row.querySelector("input");if(!inp)return;
+      inp.oninput=()=>{i.qty=parseFloat(inp.value)||0;const k=row.querySelector(".kc");if(i.type!=="wt"){k.innerHTML=(i.type==="ex"?"−":"+")+kcal(i)+"<small>kcal</small>";row.querySelector("small").textContent=i.type==="meal"?"蛋白质 "+pro(i)+" g":i.note;}sum()}});
+    slip.querySelector(".no").onclick=()=>{r.remove();toast("已放弃这条草稿")};
+    slip.querySelector(".yes").onclick=()=>{slip.classList.add("ok");slip.querySelector(".stamp").textContent="已入账";
+      const time=new Date().toTimeString().slice(0,5);items.forEach(i=>entries.push({...i,id:++idc,time}));
+      items.filter(i=>i.type==="wt").forEach(i=>lastWt=i.qty);rolls=Math.min(3,rolls+1);render();toast("已记入日志，获得 1 次掷骰机会")};
+  },900)}
+$("send").onclick=send;
+$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("inp").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"});
+["早上喝了一杯豆浆，两个包子，一个鸡蛋","中午一碗牛肉面，下午跑步5公里","晚上练了一小时力量训练，吃了鸡胸肉和沙拉","今天体重 68.2kg","今天休息"].forEach(s=>{const b=document.createElement("button");b.className="chip";b.textContent=s;b.onclick=()=>{$("inp").value=s;$("inp").focus()};$("chips").append(b)});
+/* ---------- right panel ---------- */
+function render(){
+  const ml=entries.filter(e=>e.type==="meal"),ex=entries.filter(e=>e.type==="ex");
+  const kin=ml.reduce((s,i)=>s+kcal(i),0),pr=ml.reduce((s,i)=>s+pro(i),0),mv=ex.reduce((s,i)=>s+i.qty,0),burn=ex.reduce((s,i)=>s+kcal(i),0);
+  $("v-in").innerHTML=`${kin}<i> / ${goal.in} kcal</i>`;$("t-in").style.width=Math.min(100,kin/goal.in*100)+"%";
+  $("v-pr").innerHTML=`${pr}<i> / ${goal.pr} g</i>`;$("t-pr").style.width=Math.min(100,pr/goal.pr*100)+"%";
+  $("v-mv").innerHTML=`${mv}<i> / ${goal.mv} min</i>`;$("t-mv").style.width=Math.min(100,mv/goal.mv*100)+"%";
+  $("v-wt").firstChild.textContent=lastWt;$("net").textContent=entries.length?`净摄入 ${kin-burn} kcal`:"";
+  $("ec").textContent=entries.length?entries.length+" 条":"";
+  $("elist").innerHTML=entries.length?entries.slice().reverse().map(e=>`<div class="e"><time>${e.time}</time><span>${e.type==="meal"?e.name+" ×"+e.qty:e.type==="ex"?e.name+" "+e.qty+" 分钟":e.type==="wt"?"体重 "+e.qty+" kg":e.name}</span>${e.type==="meal"||e.type==="ex"?`<em class="${e.type==="ex"?"neg":""}">${e.type==="ex"?"−":"+"}${kcal(e)}</em>`:"<em></em>"}</div>`).join(""):'<div class="empty">还没有记录</div>';
+  $("roll").disabled=rolls<1;$("rp").textContent=rolls?`有 ${rolls} 次掷骰机会，掷出几点就前进几海里`:"记入日志可获得骰子";
+}
+$("roll").onclick=()=>{const dd=$("die");dd.classList.add("go");$("roll").disabled=true;const iv=setInterval(()=>dd.textContent=1+Math.floor(Math.random()*6),70);
+  setTimeout(()=>{clearInterval(iv);dd.classList.remove("go");const n=1+Math.floor(Math.random()*6);dd.textContent=n;rolls--;pos=Math.min(120,pos+n);moveShip();render();toast(`前进 ${n} 海里`);
+    addCrew(`顺风！这次前进了 ${n} 海里，距离终点还有 ${120-pos} 海里。`)},900)};
+const route=$("route"),len=route.getTotalLength();
+[0,30,60,90,120].forEach(v=>{const p=route.getPointAtLength(len*v/120);$("ports").insertAdjacentHTML("beforeend",`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#fbf5e6" stroke="#10283b" stroke-width="1.5"/><text x="${p.x}" y="${p.y+16}" font-size="9" text-anchor="middle" fill="#10283b" opacity=".7">${v}</text>`)});
+function moveShip(){const t=pos/120,p=route.getPointAtLength(len*t);$("ship").style.transform=`translate(${p.x}px,${p.y}px)`;let s="";for(let i=0;i<=40;i++){const q=route.getPointAtLength(len*t*i/40);s+=(i?"L":"M")+q.x+" "+q.y}$("done").setAttribute("d",s);$("posl").textContent=`${pos} / 120 海里`}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2000)}
+addCrew("早，船长。今天不用打卡，直接和我说一句话就行：吃了什么，练了多久，称了多少体重。我会把数字整理出来，你确认后再记账。");
+moveShip();render();
+</script>
+</body>
+</html>

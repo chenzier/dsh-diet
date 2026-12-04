@@ -5,10 +5,12 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { apply } from '../index.js';
+import { apply } from '../lib/index.js';
+import { mockStorageDomain } from './helpers/mock-storage-domain.js';
 
 function setup(context) {
   const home = mkdtempSync(join(tmpdir(), 'dsh-diet-http-'));
+  const storageDomain = mockStorageDomain();
   const cleanups = [];
   context.after(async () => {
     try {
@@ -18,12 +20,16 @@ function setup(context) {
     }
   });
 
-  return async (connection = {}) => {
+  return async (connection = {}, llmServices) => {
     const effects = [];
     let route;
     apply({
       dshHomePath: (...parts) => join(home, ...parts),
       connection,
+      storageDomain,
+      inject(_services, attach) {
+        if (llmServices) attach({ ...llmServices, effect: register => effects.push(register()) });
+      },
       effect: register => effects.push(register()),
       webServer: { register: registered => { route = registered; } },
     });
@@ -43,7 +49,7 @@ function setup(context) {
       try {
         await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
       } finally {
-        for (const dispose of effects.reverse()) dispose?.();
+        for (const dispose of effects.reverse()) await dispose?.();
       }
     })();
     cleanups.push(stop);
@@ -157,31 +163,58 @@ test('HTTP check-in returns voyage progress and a fresh plugin instance reads th
   assert.deepEqual(initial.entries, []);
   assert.equal(initial.voyage.position, 0);
   assert.deepEqual(initial.unread, { deck: 0, captain: 0, coach: 0, chef: 0 });
-  assert.deepEqual(initial.modes.meal, { kind: 'meal', range: [1, 2], coins: 8 });
-  assert.deepEqual(initial.milestones.at(-1), { day: 120, id: 'newLand' });
+  assert.deepEqual(Object.keys(initial.modes), ['training_light', 'training_normal', 'training_full']);
+  assert.equal(initial.milestones.at(-1).day, 120);
+  assert.equal(initial.voyage.chapterGoal.periodDays, 14);
+  assert.deepEqual(initial.llmStatus, { available: false, provider: null, model: null });
 
   const date = initial.today;
-  const checkin = await expectJson(await first.post({ action: 'checkin', mode: 'meal', date, text: 'Soup' }), 200);
-  assert.ok([1, 2].includes(checkin.roll));
-  assert.deepEqual(checkin, {
-    ok: true, roll: checkin.roll, moved: checkin.roll, coinsEarned: 8, milestones: [],
-    voyage: { ...initial.voyage, position: checkin.roll, coins: 8, streak: 1, lastCheckinDate: date, animation: 'sailing' },
-  });
+  await expectJson(await first.post({ action: 'checkin', mode: 'meal', date, text: 'Soup' }), 422);
+  const rested = await expectJson(await first.post({ action: 'rest', date }), 200);
+  assert.equal(rested.voyage.nextRollBonus, 1);
+  assert.equal(rested.voyage.streak, initial.voyage.streak);
+  const chapter = await expectJson(await first.post({ action: 'set_chapter_period', periodDays: 30 }), 200);
+  assert.equal(chapter.voyage.chapterGoal.targetPosition, 30);
+  const checkin = await expectJson(await first.post({ action: 'checkin', date, text: 'Jog' }), 200);
+  assert.ok([3, 4, 5, 6].includes(checkin.roll));
+  assert.equal(checkin.coinsEarned, 20);
+  assert.equal(checkin.buffUsed, 1);
+  assert.ok(checkin.encounter);
+  await expectJson(await first.post({ action: 'add', date, kind: 'meal', description: 'Soup' }), 200);
   await expectJson(await first.post({ action: 'crew_mark_read', threadId: 'deck' }), 200, { ok: true });
 
   const query = { from: date, to: date };
   const saved = await expectJson(await first.request({ query }), 200);
-  assert.equal(saved.entries.length, 1);
-  const { id, ...entry } = saved.entries[0];
-  assert.ok(id);
-  assert.deepEqual(entry, { date, kind: 'meal', description: 'Soup', mode: 'meal', dice: checkin.roll, coins: 8 });
+  assert.equal(saved.entries.length, 3);
+  assert.equal(saved.entries.find(entry => entry.kind === 'meal').description, 'Soup');
+  assert.equal(saved.entries.find(entry => entry.kind === 'training').dice, checkin.roll);
   assert.deepEqual(saved.voyage, checkin.voyage);
-  assert.deepEqual(saved.unread, { deck: 0, captain: 1, coach: 1, chef: 1 });
-  assert.equal(saved.threads.deck.length, 4);
+  assert.deepEqual(saved.unread, { deck: 0, captain: 0, coach: 1, chef: 0 });
+  assert.equal(saved.threads.deck.length, 3);
   assert.ok(saved.threads.deck.every(message => message.isRead));
   await first.stop();
 
   const restarted = await start();
   const persisted = await expectJson(await restarted.request({ query }), 200);
   assert.deepEqual(persisted, { ...saved, today: persisted.today });
+});
+
+test('crew chat uses the active native model and falls back when the selection clears', async context => {
+  let selection = { provider: 'native', model: 'test-model' };
+  const { request, post } = await setup(context)({}, {
+    agentDefaultModel: { currentSelection: () => selection },
+    llm: { async *stream({ provider, model }) {
+      assert.equal(provider, 'native');
+      assert.equal(model, 'test-model');
+      yield { type: 'text-delta', text: '甲板见。' };
+      yield { type: 'finish' };
+    } },
+  });
+  const active = await expectJson(await request(), 200);
+  assert.deepEqual(active.llmStatus, { available: true, ...selection });
+  const sent = await expectJson(await post({ action: 'crew_send', threadId: 'chef', text: '晚餐吃什么？' }), 200);
+  assert.deepEqual(sent.reply, { text: '甲板见。', en: '甲板见。', source: 'llm' });
+  selection = undefined;
+  const offline = await expectJson(await post({ action: 'crew_send', threadId: 'chef', text: '吃面。' }), 200);
+  assert.equal(offline.reply.source, 'offline');
 });

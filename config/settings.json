@@ -1,0 +1,49 @@
+{
+  "grandGoalDays": 120,
+  "defaultChapterPeriodDays": 14,
+  "allowedChapterPeriods": [
+    14,
+    30
+  ],
+  "defaultTheme": "naval",
+  "restRule": {
+    "preserveStreak": true,
+    "nextRollBonusGrant": 1,
+    "maxRollBonus": 3
+  },
+  "modes": {
+    "training_light": {
+      "kind": "training",
+      "level": "light",
+      "range": [
+        1,
+        3
+      ],
+      "coins": 12,
+      "defaultText": "轻度活动了一下",
+      "defaultEn": "Light movement session"
+    },
+    "training_normal": {
+      "kind": "training",
+      "level": "normal",
+      "range": [
+        2,
+        5
+      ],
+      "coins": 20,
+      "defaultText": "记录了一次运动",
+      "defaultEn": "Logged some movement"
+    },
+    "training_full": {
+      "kind": "training",
+      "level": "full",
+      "range": [
+        4,
+        6
+      ],
+      "coins": 30,
+      "defaultText": "完成一次完整训练",
+      "defaultEn": "Full training session"
+    }
+  }
+}

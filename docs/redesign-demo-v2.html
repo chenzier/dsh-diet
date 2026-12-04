@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健怡 · 重设计演示 v2</title>
+<style>
+:root{
+  --bg:#05080f; --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.09); --tx:#e8eef7; --tx2:#7f8ca3;
+  --cyan:#3ee6d0; --blue:#4a7dff; --amber:#ffb54a; --pink:#ff5d8f;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC",Inter,sans-serif;overflow:hidden}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.app{position:relative;z-index:1;height:100vh;display:grid;grid-template-columns:76px 1fr 330px;gap:16px;padding:16px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);position:relative}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(255,255,255,.25),transparent 35%,transparent 70%,rgba(62,230,208,.2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+/* nav */
+nav{display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:8px}
+.logo{width:42px;height:42px;border-radius:13px;background:conic-gradient(from 200deg,var(--cyan),var(--blue),var(--pink),var(--cyan));display:grid;place-items:center;margin-bottom:16px;box-shadow:0 0 24px rgba(62,230,208,.4)}
+.logo svg{stroke:#05080f;stroke-width:2}
+nav button{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--tx2);transition:.2s;position:relative}
+nav button:hover{color:var(--tx);background:var(--glass2)}
+nav button.on{color:var(--cyan);background:rgba(62,230,208,.1);box-shadow:inset 0 0 0 1px rgba(62,230,208,.3),0 0 20px rgba(62,230,208,.15)}
+nav .sp{flex:1}
+
+/* center */
+main{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto;padding-right:2px}
+main::-webkit-scrollbar{width:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 0}
+.top .k{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--cyan)}
+.top h1{font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:2px;background:linear-gradient(90deg,#fff,#8fb4ff);-webkit-background-clip:text;color:transparent}
+.pills{display:flex;gap:10px}
+.pill{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-family:var(--mono);font-size:13px}
+.pill b{font-size:18px;color:var(--amber)}
+.pill svg{color:var(--amber)}
+
+.hero{display:grid;grid-template-columns:260px 1fr;gap:10px;padding:26px 30px;align-items:center;overflow:hidden}
+.hero:after{content:"";position:absolute;left:-40px;top:-80px;width:340px;height:340px;background:radial-gradient(circle,rgba(74,125,255,.28),transparent 65%);pointer-events:none}
+.ring{position:relative;width:210px;height:210px;margin:auto}
+.ring svg.r{transform:rotate(-90deg);overflow:visible}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-family:var(--mono);font-size:54px;font-weight:600;line-height:1;text-shadow:0 0 28px rgba(62,230,208,.55)}
+.ring .c b i{font-size:22px;font-style:normal;color:var(--tx2)}
+.ring .c small{font-family:var(--mono);color:var(--tx2);font-size:11px;letter-spacing:.2em;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:1}
+.stat{padding:16px 18px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.stat small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--tx2)}
+.stat b{display:block;font-family:var(--mono);font-size:34px;font-weight:600;margin:4px 0 8px}
+.stat b i{font-size:13px;color:var(--tx2);font-style:normal;font-weight:400}
+.bar{height:4px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 10px var(--cyan);transition:width .8s}
+
+.sec-t{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--tx2);margin:4px 8px 10px}
+.sec-t:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.act{padding:18px 16px;border-radius:20px;text-align:left;display:flex;flex-direction:column;gap:14px;transition:.25s;overflow:hidden;position:relative;--c:var(--cyan)}
+.act:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 14px 40px -12px var(--c)}
+.act .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+.act .ic svg{width:22px;height:22px}
+.act b{font-size:16px;display:block}
+.act small{font-family:var(--mono);font-size:11px;color:var(--tx2);letter-spacing:.04em}
+.act .st{position:absolute;top:16px;right:16px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.act.done{background:color-mix(in srgb,var(--c) 10%,var(--glass))}
+.act.done .st{background:var(--c);box-shadow:0 0 12px var(--c)}
+
+.chart{padding:20px 24px 14px}
+.chart-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.chart-h h3{font-size:16px;font-weight:600}
+.seg{display:flex;padding:3px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);font-family:var(--mono);font-size:12px}
+.seg button{padding:5px 14px;border-radius:999px;color:var(--tx2)}
+.seg button.on{background:var(--glass2);color:var(--tx)}
+#map{width:100%;height:auto;display:block}
+.ship{transition:transform 1s cubic-bezier(.5,0,.2,1)}
+@keyframes pulse{0%{r:6;opacity:.9}100%{r:26;opacity:0}}
+.pulse{animation:pulse 2s infinite}
+
+/* right */
+aside{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto}
+aside::-webkit-scrollbar{width:0}
+.dice{padding:20px;display:flex;gap:18px;align-items:center}
+.die{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-family:var(--mono);font-size:36px;font-weight:700;flex-shrink:0;background:linear-gradient(145deg,rgba(255,181,74,.2),rgba(255,93,143,.12));border:1px solid rgba(255,181,74,.4);color:var(--amber);text-shadow:0 0 20px var(--amber);box-shadow:0 0 30px -6px rgba(255,181,74,.5)}
+.die.roll{animation:sp .14s infinite}
+@keyframes sp{50%{transform:rotate(16deg) scale(.9)}}
+.dice p{font-size:13px;color:var(--tx2);margin-bottom:10px}
+.btn{padding:10px 20px;border-radius:12px;font-weight:700;color:#06100f;background:linear-gradient(135deg,var(--cyan),#7bf3a8);box-shadow:0 0 24px -4px var(--cyan);transition:.2s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 0 34px -2px var(--cyan)}
+.btn:disabled{background:var(--glass2);color:var(--tx2);box-shadow:none;cursor:not-allowed}
+
+.crew-card{padding:16px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;padding:8px 0;border-radius:11px;font-size:13px;color:var(--tx2);border:1px solid transparent}
+.tabs button.on{color:var(--tx);background:var(--glass2);border-color:var(--line)}
+.msg{display:flex;gap:10px}
+.av{width:34px;height:34px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;color:#05080f;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.bub{font-size:14px;line-height:1.6;color:#cfd8e6;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 13px}
+.input{display:flex;gap:8px;margin-top:12px;align-items:center;padding:6px 6px 6px 14px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--tx2);font-size:13px}
+.input span{flex:1}
+.input button{width:32px;height:32px;border-radius:10px;background:var(--glass2);display:grid;place-items:center;color:var(--cyan)}
+.log-card{padding:16px 18px}
+.log div{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.log div:last-child{border:0}
+.log i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);flex-shrink:0}
+.log span{flex:1}
+.log em{font-style:normal;font-family:var(--mono);color:var(--amber);font-size:13px}
+.log small{font-family:var(--mono);color:var(--tx2);font-size:12px}
+
+.toast{position:fixed;z-index:9;left:50%;bottom:30px;transform:translate(-50%,90px);padding:12px 22px;border-radius:999px;background:rgba(10,16,28,.85);border:1px solid rgba(62,230,208,.4);box-shadow:0 0 30px -4px rgba(62,230,208,.5);font-family:var(--mono);font-size:13px;transition:.35s;backdrop-filter:blur(12px)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:1200px){.app{grid-template-columns:76px 1fr}aside{display:none}.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 8h6"/></symbol>
+  <symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0014 0M3 13h4M17 13h4M8.5 10h7"/></symbol>
+  <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21l-3-12M12 21l3-12"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1c.6.5 1.3.9 2 1.2L10 21h4l.5-2.6c.7-.3 1.4-.7 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></symbol>
+  <symbol id="fork" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 002 2v8M7 3v6M4 3v6a3 3 0 003 3M17 21V3c-3 1-4 4-4 8h4"/></symbol>
+  <symbol id="walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M9 21l2-6-2-3 2-5 4 3 3 1M11 15l4 2 1 4M8 11l-2 3"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+  <symbol id="scale" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a5 4 0 018 0M12 9l2-2"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <nav class="glass">
+    <div class="logo"><svg class="i"><use href="#anchor"/></svg></div>
+    <button class="on" title="今日"><svg class="i"><use href="#home"/></svg></button>
+    <button title="航程"><svg class="i"><use href="#compass"/></svg></button>
+    <button title="日志"><svg class="i"><use href="#book"/></svg></button>
+    <button title="船坞"><svg class="i"><use href="#anchor"/></svg></button>
+    <button title="图鉴"><svg class="i"><use href="#gem"/></svg></button>
+    <div class="sp"></div>
+    <button title="设置"><svg class="i"><use href="#gear"/></svg></button>
+  </nav>
+
+  <main>
+    <div class="top">
+      <div><div class="k">DAY 047 · CHAPTER 03 · 12.03</div><h1>早上好，船长</h1></div>
+      <div class="pills">
+        <div class="pill glass"><svg class="i"><use href="#flame"/></svg>连航 <b id="streak">12</b></div>
+        <div class="pill glass"><svg class="i"><use href="#gem"/></svg>金币 <b id="coins">128</b></div>
+      </div>
+    </div>
+
+    <section class="hero glass">
+      <div class="ring">
+        <svg class="r" width="210" height="210" viewBox="0 0 210 210">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a7dff"/><stop offset="1" stop-color="#3ee6d0"/></linearGradient></defs>
+          <circle cx="105" cy="105" r="88" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="12"/>
+          <circle cx="105" cy="105" r="74" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1" stroke-dasharray="2 6"/>
+          <circle id="arc" cx="105" cy="105" r="88" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="552.9" style="transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 0 8px #3ee6d0)"/>
+        </svg>
+        <div class="c"><b><span id="pct">0</span><i>%</i></b><small>TODAY</small></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>VOYAGE</small><b id="pos">47<i> /120 nm</i></b><div class="bar"><span id="b1" style="width:39%"></span></div></div>
+        <div class="stat"><small>CHAPTER</small><b>9<i> /14 d</i></b><div class="bar"><span style="width:64%"></span></div></div>
+        <div class="stat"><small>WEIGHT</small><b>68.4<i> kg</i></b><div class="bar"><span style="width:72%;background:linear-gradient(90deg,var(--amber),var(--pink));box-shadow:0 0 10px var(--pink)"></span></div></div>
+      </div>
+    </section>
+
+    <div>
+      <div class="sec-t">CHECK-IN</div>
+      <div class="grid" id="acts"></div>
+    </div>
+
+    <section class="chart glass">
+      <div class="chart-h"><h3>航行海图</h3><div class="seg"><button class="on">14D</button><button>30D</button></div></div>
+      <svg viewBox="0 0 800 210" id="map">
+        <defs>
+          <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.12)"/></pattern>
+          <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#4a7dff"/><stop offset="1" stop-color="#3ee6d0"/></linearGradient>
+        </defs>
+        <rect width="800" height="210" fill="url(#dots)"/>
+        <path id="route" d="M30 150 C130 50 220 200 320 120 S500 30 600 105 S720 150 770 60" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+        <path id="done" fill="none" stroke="url(#rg)" stroke-width="3.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #3ee6d0)"/>
+        <g id="ports"></g>
+        <g class="ship" id="ship">
+          <circle class="pulse" r="6" fill="none" stroke="#3ee6d0" stroke-width="1.5"/>
+          <g transform="translate(0,-4)"><path d="M-9 4h18l-4 6h-10z" fill="#3ee6d0"/><path d="M0-14v16" stroke="#e8eef7" stroke-width="1.5"/><path d="M1-13l8 13H1z" fill="#e8eef7"/><path d="M-1-9l-6 9h6z" fill="#7f8ca3"/></g>
+        </g>
+      </svg>
+    </section>
+  </main>
+
+  <aside>
+    <div class="dice glass">
+      <div class="die" id="die">?</div>
+      <div><p id="dp">完成 2 项打卡后解锁</p><button class="btn" id="roll" disabled>掷骰前进</button></div>
+    </div>
+
+    <div class="crew-card glass">
+      <div class="tabs"><button class="on">船长</button><button>教练</button><button>厨子</button><button>搭子</button></div>
+      <div class="msg"><div class="av">C</div><div class="bub">今天海况不错。先吃点正经早餐，再动一动，骰子自然会眷顾你。</div></div>
+      <div class="input"><span>向船长提问…</span><button><svg class="i" style="width:16px;height:16px"><use href="#send"/></svg></button></div>
+    </div>
+
+    <div class="log-card glass">
+      <div class="sec-t" style="margin:0 0 6px">RECENT</div>
+      <div class="log" id="log">
+        <div><i></i><span>昨天 · 轻度训练</span><em>+4</em></div>
+        <div><i></i><span>昨天 · 午餐</span><small>LOGGED</small></div>
+        <div><i></i><span>周一 · 休息</span><small>+1 WIND</small></div>
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const acts=[["fork","餐食","MEAL","#3ee6d0"],["walk","活动","MOVE","#4a7dff"],["bolt","训练","TRAIN","#ffb54a"],["moon","休息","REST","#a58bff"],["scale","体重","WEIGH","#ff5d8f"]];
+const done=new Set();let pos=47,coins=128,streak=12,rolled=false;
+acts.forEach(([ic,n,s,c],i)=>{const b=document.createElement("button");b.className="act glass";b.style.setProperty("--c",c);
+  b.innerHTML=`<i class="st"></i><div class="ic"><svg class="i"><use href="#${ic}"/></svg></div><div><b>${n}</b><small>${s}</small></div>`;
+  b.onclick=()=>{if(done.has(i))return;done.add(i);b.classList.add("done");update();toast(`${s} 已记录`);
+    $("log").insertAdjacentHTML("afterbegin",`<div><i></i><span>今天 · ${n}</span><small>LOGGED</small></div>`)};
+  $("acts").append(b)});
+function update(){const p=Math.round(done.size/5*100);$("pct").textContent=p;$("arc").style.strokeDashoffset=552.9*(1-p/100);
+  const ok=done.size>=2&&!rolled;$("roll").disabled=!ok;$("dp").textContent=rolled?"今日已掷骰":ok?"骰子已就绪":"完成 2 项打卡后解锁"}
+$("roll").onclick=()=>{const d=$("die");d.classList.add("roll");$("roll").disabled=true;
+  const iv=setInterval(()=>d.textContent=1+Math.floor(Math.random()*6),70);
+  setTimeout(()=>{clearInterval(iv);d.classList.remove("roll");const n=1+Math.floor(Math.random()*6);d.textContent=n;rolled=true;
+    pos=Math.min(120,pos+n);coins+=n*2;streak++;$("pos").innerHTML=`${pos}<i> /120 nm</i>`;$("b1").style.width=pos/120*100+"%";
+    $("coins").textContent=coins;$("streak").textContent=streak;moveShip();update();toast(`+${n} nm  ·  +${n*2} coins`)},900)};
+const route=$("route"),len=route.getTotalLength();
+[0,30,60,90,120].forEach(v=>{const p=route.getPointAtLength(len*v/120);
+  $("ports").insertAdjacentHTML("beforeend",`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#05080f" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><text x="${p.x}" y="${p.y+24}" text-anchor="middle" font-size="11" font-family="monospace" fill="#7f8ca3">${v}</text>`)});
+function moveShip(){const t=pos/120,p=route.getPointAtLength(len*t);$("ship").style.transform=`translate(${p.x}px,${p.y}px)`;
+  let d="";for(let i=0;i<=50;i++){const q=route.getPointAtLength(len*t*i/50);d+=(i?"L":"M")+q.x+" "+q.y}$("done").setAttribute("d",d)}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800)}
+moveShip();update();
+
+/* animated aurora + wave background */
+const cv=$("bg"),cx=cv.getContext("2d");let W,H;
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}rs();addEventListener("resize",rs);
+function frame(t){t/=1000;cx.clearRect(0,0,W,H);
+  [[.2,.15,"74,125,255",.22],[.85,.3,"62,230,208",.14],[.5,.95,"255,93,143",.1]].forEach(([x,y,c,a],i)=>{
+    const px=W*(x+Math.sin(t*.2+i)*.06),py=H*(y+Math.cos(t*.17+i)*.06),r=Math.max(W,H)*.5;
+    const g=cx.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=g;cx.fillRect(0,0,W,H)});
+  for(let k=0;k<4;k++){cx.beginPath();for(let x=0;x<=W;x+=12){const y=H*(.78+k*.05)+Math.sin(x/(180*devicePixelRatio)+t*(.6+k*.15)+k)*14*devicePixelRatio;x?cx.lineTo(x,y):cx.moveTo(x,y)}
+    cx.strokeStyle=`rgba(120,190,255,${.07-k*.012})`;cx.lineWidth=1.2*devicePixelRatio;cx.stroke()}
+  requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
+</body>
+</html>

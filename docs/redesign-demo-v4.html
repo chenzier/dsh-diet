@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健怡 · 重设计演示 v4</title>
+<style>
+:root{
+  --bg:#f3f4f7; --card:#fff; --line:#e6e8ee; --ink:#12161d; --ink2:#566070; --ink3:#98a1ae;
+  --acc:#0e7c86; --acc2:#ff7a59; --gold:#f2b84b; --ok:#1f9d6b;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB",Inter,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;font-size:14px}
+button,textarea,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar */
+header{height:56px;flex-shrink:0;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.02em}
+.brand canvas{width:28px;height:28px;image-rendering:pixelated}
+.tabs{display:flex;gap:4px;flex:1}
+.tabs button{padding:7px 14px;border-radius:9px;color:var(--ink2);font-weight:500}
+.tabs button:hover{background:var(--bg)}
+.tabs button.on{background:var(--ink);color:#fff}
+.stats{display:flex;gap:10px}
+.st{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--bg);font-weight:600;font-size:13px}
+.st svg{color:var(--acc2)}.st.c svg{color:var(--gold)}
+
+.wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;padding:16px 24px 20px;max-width:1500px;width:100%;margin:0 auto}
+
+/* scene */
+.scene{position:relative;height:clamp(230px,34vh,330px);flex-shrink:0;border-radius:20px;overflow:hidden;background:#0b1432;box-shadow:0 1px 0 rgba(0,0,0,.04),0 16px 40px -22px rgba(10,30,60,.5)}
+#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.glass{background:rgba(9,18,34,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px}
+.hud{position:absolute;font-size:12px}
+.hud-tl{left:16px;top:14px;padding:9px 14px}
+.hud-tl b{display:block;font-size:15px;margin-top:1px}
+.hud-tl small{opacity:.7;letter-spacing:.04em}
+.hud-tr{right:16px;top:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.seg{display:flex;padding:3px;gap:2px;border-radius:10px}
+.seg button{padding:4px 10px;border-radius:7px;color:rgba(255,255,255,.7);font-size:12px}
+.seg button.on{background:rgba(255,255,255,.2);color:#fff}
+.hud-bl{left:16px;bottom:14px;width:min(360px,46%);padding:10px 14px 12px}
+.route{position:relative;height:18px;margin:8px 0 2px}
+.route:before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;border-radius:2px;background:rgba(255,255,255,.22)}
+.route .fill{position:absolute;left:0;top:8px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5ed1c4,#ffd27a)}
+.route .tk{position:absolute;top:4px;width:2px;height:10px;background:rgba(255,255,255,.55);transform:translateX(-1px)}
+.route .tk.big{top:2px;height:14px;width:3px;background:#ffd27a}
+.route .me{position:absolute;top:0;width:10px;height:18px;margin-left:-5px;display:grid;place-items:center}
+.route .me i{width:10px;height:10px;border-radius:2px;background:#fff;transform:rotate(45deg);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.hud-bl .t{display:flex;justify-content:space-between;font-size:12px}
+.hud-bl .t b{font-family:var(--mono)}
+.hud-br{right:16px;bottom:14px}
+.sail{display:flex;align-items:center;gap:10px;padding:11px 20px;border-radius:12px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(180deg,#ff8f6e,#f0603d);box-shadow:0 4px 0 #b9411f,0 12px 22px -8px rgba(0,0,0,.5);transition:.12s}
+.sail:hover:not(:disabled){transform:translateY(-1px)}
+.sail:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #b9411f}
+.sail:disabled{background:rgba(255,255,255,.14);color:rgba(255,255,255,.55);box-shadow:none;cursor:not-allowed}
+.sail span{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.22)}
+.bubble{position:absolute;display:flex;gap:10px;align-items:center;max-width:280px;padding:9px 14px 9px 9px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 10px 30px -8px rgba(0,0,0,.5);font-size:13px;line-height:1.45;opacity:0;transform:translate(-30px,10px) scale(.9);transform-origin:20% 100%;transition:.28s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.bubble.show{opacity:1;transform:translate(-30px,0) scale(1)}
+.bubble:after{content:"";position:absolute;left:28px;bottom:-6px;width:12px;height:12px;background:#fff;transform:rotate(45deg)}
+.bubble .pa{flex-shrink:0}
+.dice-ov{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.8);display:flex;gap:12px;opacity:0;transition:.25s;pointer-events:none;align-items:center}
+.dice-ov.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.pd{width:56px;height:56px;background:#fff;border:3px solid #12161d;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:28px;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.pd.roll{animation:sp .12s infinite}@keyframes sp{50%{transform:rotate(12deg) translateY(-6px)}}
+.dice-sum{font-weight:800;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.5);font-family:var(--mono)}
+
+/* lower grid */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:0;display:flex;flex-direction:column}
+.chat{overflow:hidden}
+.stream{flex:1;min-height:0;overflow:auto;padding:20px 24px 8px;display:flex;flex-direction:column;gap:16px}
+.stream::-webkit-scrollbar{width:6px}.stream::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.row{display:flex;gap:12px;align-items:flex-start;max-width:88%;animation:rise .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.pa{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);flex-shrink:0}
+.pa canvas{width:30px;height:30px;image-rendering:pixelated}
+.who{font-size:12px;color:var(--ink3);margin-bottom:4px}.row.me .who{text-align:right}
+.bub{padding:10px 14px;border-radius:4px 14px 14px 14px;background:#f1f3f7;line-height:1.65;font-size:14.5px}
+.row.me .bub{background:var(--ink);color:#fff;border-radius:14px 4px 14px 14px}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink3);margin:0 2px;animation:dt 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dt{40%{transform:translateY(-4px);opacity:.4}}
+.slip{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:#fff;min-width:440px;overflow:hidden}
+.slip-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fafbfc;border-bottom:1px solid var(--line);font-weight:600;font-size:13px}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff4dc;color:#9a6a05}
+.slip.ok .pill{background:#dff5ec;color:var(--ok)}
+.it{display:grid;grid-template-columns:34px 1fr auto auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.it:last-of-type{border:0}
+.it .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+.it .nm b{display:block;font-size:14px}.it .nm small{color:var(--ink3);font-size:12px}
+.qty{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.qty input{width:60px;padding:5px 6px;text-align:center;border:1px solid var(--line);border-radius:8px;font-weight:600;background:#fff}
+.slip.ok .qty input{border-color:transparent;background:none;pointer-events:none}
+.kc{font-family:var(--mono);font-weight:700;font-size:15px;min-width:84px;text-align:right}.kc small{font-size:11px;font-weight:500;color:var(--ink3);margin-left:2px}.kc.neg{color:var(--acc)}
+.slip-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;border-top:1px solid var(--line);background:#fafbfc}
+.slip-f span{font-size:12.5px;color:var(--ink2)}
+.btn{padding:8px 18px;border-radius:10px;font-weight:600;color:#fff;background:var(--acc);transition:.12s}.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.slip.ok .slip-f .btn{display:none}
+.compose{padding:8px 18px 18px;flex-shrink:0}
+.who-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.who-row>span{font-size:12px;color:var(--ink3);margin-right:2px}
+.pick{display:flex;align-items:center;gap:7px;padding:3px 12px 3px 4px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--ink2);transition:.12s}
+.pick .pa{width:24px;height:24px;border-radius:8px}.pick .pa canvas{width:18px;height:18px}
+.pick.on{border-color:var(--ink);color:var(--ink);background:#f6f7fa}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{padding:4px 11px;border-radius:999px;font-size:12px;color:var(--ink2);background:var(--bg)}.chip:hover{background:#e8ebf1;color:var(--ink)}
+.box{display:flex;gap:10px;align-items:flex-end;padding:8px 8px 8px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;transition:.15s}
+.box:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px rgba(14,124,134,.12)}
+.box textarea{flex:1;border:0;outline:0;resize:none;font-size:15px;line-height:1.55;padding:6px 0;max-height:100px;background:none}
+.send{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--acc)}
+
+/* right */
+.side{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto}.side::-webkit-scrollbar{width:0}
+.panel{padding:16px 18px;flex-shrink:0}
+.panel h2{font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.panel h2 small{font-size:12px;color:var(--ink3);font-weight:500}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd{display:flex;gap:10px;align-items:center;padding:11px;border-radius:14px;border:1px dashed var(--line);color:var(--ink3);transition:.4s}
+.bd .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);flex-shrink:0;transition:.4s}
+.bd b{display:block;font-size:13px}.bd small{font-size:11.5px;display:block;line-height:1.3}
+.bd.lit{border:1px solid color-mix(in srgb,var(--c) 40%,#fff);background:color-mix(in srgb,var(--c) 8%,#fff);color:var(--ink)}
+.bd.lit .ic{background:var(--c);color:#fff;box-shadow:0 6px 14px -4px var(--c)}
+.bd.lit small{color:var(--ink2)}
+.verdict{margin-top:12px;font-size:13px;color:var(--ink2);display:flex;justify-content:space-between}
+.verdict b{color:var(--ink)}
+.g{margin-bottom:11px}.g-top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-bottom:5px}.g-top b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.track{height:6px;border-radius:9px;background:var(--bg);overflow:hidden}.track span{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .8s cubic-bezier(.3,.8,.2,1)}
+.e{display:grid;grid-template-columns:42px 1fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.e:last-child{border:0}
+.e time{color:var(--ink3);font-family:var(--mono);font-size:12px}.e em{font-style:normal;font-family:var(--mono);font-weight:700}.e em.neg{color:var(--acc)}
+.empty{color:var(--ink3);font-size:13px;text-align:center;padding:8px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;font-size:13px;transition:.35s;z-index:9}.toast.show{transform:translate(-50%,0)}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="fork" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 002 2v8M7 3v6M4 3v6a3 3 0 003 3M17 21V3c-3 1-4 4-4 8h4"/></symbol>
+  <symbol id="dumb" viewBox="0 0 24 24"><path d="M6 7v10M3 10v4M18 7v10M21 10v4M6 12h12"/></symbol>
+  <symbol id="run" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M9 21l2-6-2-3 2-5 4 3 3 1M11 15l4 2 1 4M8 11l-2 3"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+  <symbol id="scale" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a5 4 0 018 0M12 9l2-2"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h5a2 2 0 010 4H9"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="sailic" viewBox="0 0 24 24"><path d="M12 3v14M12 4c4 2 6 6 6 11h-6M10 7c-3 2-5 5-5 8h5M4 19h16l-2 3H6z"/></symbol>
+</defs></svg>
+
+<header>
+  <div class="brand"><canvas id="logo" width="12" height="12"></canvas>健怡</div>
+  <div class="tabs"><button class="on">航海</button><button>日志</button><button>船坞</button><button>图鉴</button><button>设置</button></div>
+  <div class="stats">
+    <div class="st"><svg class="i"><use href="#flame"/></svg>连航 <span id="streak">12</span> 天</div>
+    <div class="st c"><svg class="i"><use href="#coin"/></svg><span id="coins">128</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="scene" id="scene">
+    <canvas id="cv"></canvas>
+    <div class="hud hud-tl glass"><small id="dateline"></small><b>第三章 · 温柔海域</b></div>
+    <div class="hud hud-tr">
+      <div class="seg glass" id="tod"><button data-t="day">白天</button><button data-t="dusk">黄昏</button><button data-t="night">夜晚</button></div>
+      <div class="seg glass" id="ships"></div>
+    </div>
+    <div class="hud hud-bl glass">
+      <div class="t"><span>总航程</span><span><b id="posl">47</b> / 120 海里</span></div>
+      <div class="route" id="route"><div class="fill" id="rfill"></div><div class="me" id="rme"><i></i></div></div>
+      <div class="t" style="opacity:.75"><span id="nextp"></span><span></span></div>
+    </div>
+    <div class="hud hud-br"><button class="sail" id="sail" disabled><svg class="i"><use href="#sailic"/></svg><b id="sailt">记录后可扬帆</b><span id="sailn">0 骰</span></button></div>
+    <div class="dice-ov" id="diceov"></div>
+    <div class="bubble" id="bubble"><div class="pa" id="bav"></div><div id="btx"></div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card chat">
+      <div class="stream" id="stream"></div>
+      <div class="compose">
+        <div class="who-row"><span>对话对象</span><span id="picks" style="display:contents"></span></div>
+        <div class="chips" id="chips"></div>
+        <div class="box">
+          <textarea id="inp" rows="1" placeholder="说一句话，比如：中午吃了一碗牛肉面加一个鸡蛋，下午跑了 5 公里"></textarea>
+          <button class="send" id="send"><svg class="i" style="width:20px;height:20px;stroke-width:2.2"><use href="#send"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card panel">
+        <h2>今日评价<small id="judge">0 / 4</small></h2>
+        <div class="badges" id="badges"></div>
+        <div class="verdict"><span id="vtext">点亮的徽章越多，今天能掷的骰子越多</span></div>
+      </div>
+      <div class="card panel">
+        <h2>今日账本<small id="net"></small></h2>
+        <div class="g" style="--c:#ff7a59"><div class="g-top"><span>摄入热量</span><b id="v-in"></b></div><div class="track"><span id="t-in" style="width:0"></span></div></div>
+        <div class="g" style="--c:#4c9a5b"><div class="g-top"><span>蛋白质</span><b id="v-pr"></b></div><div class="track"><span id="t-pr" style="width:0"></span></div></div>
+        <div class="g" style="--c:#0e7c86"><div class="g-top"><span>运动</span><b id="v-mv"></b></div><div class="track"><span id="t-mv" style="width:0"></span></div></div>
+        <div class="g-top" style="margin:4px 0 0"><span>最新体重</span><b id="v-wt">68.4 kg</b></div>
+      </div>
+      <div class="card panel" style="flex:1;min-height:150px">
+        <h2>今日记录<small id="ec"></small></h2><div id="elist"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+/* ===================== pixel crew ===================== */
+const PAL={n:"#1c2f5a",g:"#f2c14e",s:"#f0c9a0",k:"#1a1a22",w:"#f1f1ee",b:"#2f5f9a",y:"#f2c14e",h:"#4a2f1d",r:"#d8523c",c:"#f6f6f0",t:"#6aa86a",m:"#a8403a"};
+const GRID={
+ cap:["....nnnn....","...nnnnnn...","..nngggnnn..","..nnnnnnnn..","...ssssss...","..ssksskss..","..wssssssw..","..wwwwwwww..","...wwwwww...","..bbbbbbbb..",".bbbybbybbb.",".bbbbbbbbbb."],
+ coach:["...hhhhhh...","..hhhhhhhh..","..rrrrrrrr..","..ssssssss..","..ssksskss..","..ssssssss..","...ssmmss...","....ssss....",".ssrrrrrrss.","ssssrrrrssss",".ss.rrrr.ss.","....rrrr...."],
+ cook:["...cccccc...","..cccccccc..","..cccccccc..","...cccccc...","..ssssssss..","..ssksskss..","..shhhhhhs..","...ssssss...","..cccccccc..",".cccccccccc.",".cccccccccc.",".cccccccccc."]};
+const CREW={cap:{n:"船长",c:"#1c3a6e"},coach:{n:"健身教练",c:"#d8523c"},cook:{n:"营养厨子",c:"#4c9a5b"}};
+function pixCanvas(role){const c=document.createElement("canvas");c.width=12;c.height=12;const x=c.getContext("2d");
+  GRID[role].forEach((row,y)=>[...row.padEnd(12,".")].forEach((ch,i)=>{if(ch!=="."){x.fillStyle=PAL[ch];x.fillRect(i,y,1,1)}}));return c}
+function pa(role){const d=document.createElement("div");d.className="pa";d.style.setProperty("--c",CREW[role].c);d.append(pixCanvas(role));return d}
+(function(){const x=$("logo").getContext("2d");const g=["....y.......","....yy......","....yyy.....","....ywyy....","....ywwyy...","....ywwwyy..","....y.......","..bbbbbbbbb.","...rrrrrrr..","....rrrrr..."];
+  const m={y:"#f6f6f0",w:"#e5d6a8",b:"#d8523c",r:"#8a4a24"};g.forEach((r,y)=>[...r].forEach((ch,i)=>{if(m[ch]){x.fillStyle=m[ch];x.fillRect(i,y+1,1,1)}}))})();
+
+/* ===================== pixel scene ===================== */
+const SHIPS={starter_sloop:{n:"小帆船",fw:128,cx:51,by:107,sc:.75,lan:[78,78]},dragon_prow:{n:"龙头",fw:128,cx:57,by:107,sc:.75,lan:[78,78]},ghost_lantern:{n:"幽灵",fw:128,cx:51,by:103,sc:.75,lan:[78,78]},cloudblade_skiff:{n:"云剑",fw:128,cx:51,by:103,sc:.75,lan:[78,78]},yinglong_ark:{n:"应龙",fw:192,cx:96,by:179,sc:.5,lan:[100,100]}};
+const ANIM={idle:[[0,1,2,3],6],sailing:[[8,9,10,11],8],celebrating:[[20,21,22,23],8],treasure:[[24,25,26,27],8],resting:[[16,17,18,19],4]};
+const imgs={};Object.keys(SHIPS).forEach(id=>{const im=new Image();im.src=`v4-assets/${id}.png`;imgs[id]=im});
+let shipId="starter_sloop";
+Object.entries(SHIPS).forEach(([id,s])=>{const b=document.createElement("button");b.textContent=s.n;if(id===shipId)b.className="on";b.onclick=()=>{shipId=id;[...$("ships").children].forEach(x=>x.classList.remove("on"));b.classList.add("on")};$("ships").append(b)});
+const hr=new Date().getHours();let tod=hr>=6&&hr<17?"day":hr>=17&&hr<19?"dusk":"night";
+function setTod(t){tod=t;[...$("tod").children].forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+[...$("tod").children].forEach(b=>b.onclick=()=>setTod(b.dataset.t));setTod(tod);
+const PALS={
+ day:{sky:["#4a98dc","#62aae4","#7dbbea","#9ccaee","#bcdaf0","#d9e9ee","#f5efd2"],sun:"#fff1a8",sunG:"#fff1a8",seaT:[60,150,190],seaB:[26,92,140],foam:"#e1f6fb",far:"#7aa6bd",cloud:["#ffffff","#d3e4f2"],sand:"#ecd79c",sand2:"#c9ae6e",grass:"#3f9a5a"},
+ dusk:{sky:["#33296a","#5c3a86","#8e4592","#c4538a","#ec7060","#fb9a5a","#fed07a"],sun:"#ffd77d",sunG:"#ffb36b",seaT:[150,84,120],seaB:[36,34,92],foam:"#ffc9a3",far:"#4c3672",cloud:["#ffd2bf","#d98a98"],sand:"#d9a97a",sand2:"#a9704f",grass:"#4a7a4c"},
+ night:{sky:["#050a1e","#080f2a","#0c1738","#112046","#172a58","#1f3668","#2c4a82"],sun:"#f5f2d8",sunG:"#9bb2e8",seaT:[22,52,108],seaB:[8,20,56],foam:"#7f9ce0",far:"#0e1b3e",cloud:["#2a3a6c","#1e2c58"],sand:"#7e7a8e",sand2:"#4f4d63",grass:"#1e4a44"}};
+const cv=$("cv"),cx=cv.getContext("2d");let W=300,H=145,SC=2;
+function resize(){const r=$("scene").getBoundingClientRect();H=145;SC=r.height/H;W=Math.ceil(r.width/SC);cv.width=W;cv.height=H}
+addEventListener("resize",resize);
+const S={pos:47,posAnim:47,target:47,sailing:false,celebrate:0,treasure:0,dip:0,clouds:3,crates:[],sunk:0};
+const HOR=84,WATER=HOR+24,NMPX=26;
+const stars=Array.from({length:70},(_,i)=>({x:(Math.sin(i*91.7)*.5+.5),y:(Math.sin(i*37.3+2)*.5+.5)*HOR*.8,p:i}));
+const clouds=Array.from({length:7},(_,i)=>({x:i*90+Math.sin(i)*30,y:10+((i*23)%42),s:1+(i%3)*.5,v:2+i%3}));
+function disc(x,y,r){for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r-j*j));cx.fillRect(x-w,y+j,w*2,1)}}
+const lerp=(a,b,t)=>a+(b-a)*t, rgb=(c,t)=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
+function hexRgb(h){return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
+function drawIsland(x,base,P,port){const rows=[[10,"g"],[20,"g"],[30,"s"],[38,"s"],[44,"s"],[48,"s2"]];
+  rows.forEach(([w,k],r)=>{cx.fillStyle=k==="g"?P.grass:k==="s"?P.sand:P.sand2;cx.fillRect(x-w/2|0,base-6+r,w,1)});
+  cx.fillStyle="#6b4a2a";cx.fillRect(x+6,base-20,2,15);cx.fillStyle=P.grass;[[-6,-22,8,2],[0,-25,10,2],[2,-20,8,2],[-4,-18,5,2]].forEach(([a,b,w,h])=>cx.fillRect(x+6+a,base+b+4,w,h));
+  if(port){cx.fillStyle="#d9d9d9";cx.fillRect(x-12,base-30,1,26);cx.fillStyle="#ff7a59";cx.fillRect(x-11,base-30,8,5);cx.fillStyle="#fff";cx.fillRect(x-11,base-27,8,1)}}
+function drawCloud(x,y,s,P){const u=3*s;cx.fillStyle=P.cloud[1];cx.fillRect(x,y+u*1.4|0,u*6|0,u*.7|0);cx.fillStyle=P.cloud[0];cx.fillRect(x+u|0,y|0,u*3|0,u*1.4|0);cx.fillRect(x|0,y+u*.7|0,u*6|0,u*.9|0)}
+let T0=performance.now(),last=T0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-T0)/1000;const P=PALS[tod];
+  if(S.sailing){S.posAnim=Math.min(S.target,S.posAnim+dt*2.3);if(S.posAnim>=S.target){S.sailing=false;S.pos=S.target;onArrive()}}
+  const off=S.posAnim*NMPX+t*3,shipX=Math.round(W*.36);
+  /* sky */
+  const n=P.sky.length,bh=HOR/n;P.sky.forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(0,Math.floor(i*bh),W,Math.ceil(bh)+1);
+    if(i<n-1){cx.fillStyle=P.sky[i+1];const y=Math.floor((i+1)*bh)-2;for(let x=0;x<W;x+=2){cx.fillRect(x+(0),y,1,1);cx.fillRect(x+1,y+1,1,1)}}});
+  if(tod==="night")stars.forEach(s=>{const a=.4+.6*Math.abs(Math.sin(t*1.2+s.p));cx.globalAlpha=a;cx.fillStyle="#fff";cx.fillRect(s.x*W|0,s.y|0,s.p%7===0?2:1,s.p%7===0?2:1)});cx.globalAlpha=1;
+  /* sun / moon */
+  const sx=Math.round(W*.76),sy=tod==="dusk"?HOR-14:34;
+  [[26,.07],[20,.1],[15,.16]].forEach(([r,a])=>{cx.globalAlpha=a;cx.fillStyle=P.sunG;disc(sx,sy,r)});cx.globalAlpha=1;
+  cx.fillStyle=P.sun;for(let y=-9;y<=9;y++){const w=Math.round(Math.sqrt(81-y*y));cx.fillRect(sx-w,sy+y,w*2,1)}
+  if(tod==="night"){cx.fillStyle="#0b1432";for(let y=-9;y<=9;y++){const w=Math.round(Math.sqrt(81-y*y));cx.fillRect(sx+3-w+6>sx+w?sx+w:sx+3-w+6,sy+y,Math.max(0,sx+w-(sx+3-w+6)),1)}cx.fillStyle="#d8d5bb";cx.fillRect(sx-4,sy-3,2,2);cx.fillRect(sx-6,sy+2,3,2)}
+  /* clouds */
+  clouds.slice(0,S.clouds).forEach(c=>{const x=((c.x-t*c.v-off*.08)%(W+80)+W+80)%(W+80)-40;drawCloud(x|0,c.y,c.s,P)});
+  /* far land */
+  cx.fillStyle=P.far;for(let x=0;x<W;x++){const w=x+off*.12;const h=Math.round(5+4*Math.sin(w/23)+3*Math.sin(w/9+1)+Math.max(0,5*Math.sin(w/61)));cx.fillRect(x,HOR-h,1,h+1)}
+  /* sea */
+  const sT=P.seaT,sB=P.seaB,sh=H-HOR;for(let i=0;i<14;i++){const f=i/13;cx.fillStyle=rgb([lerp(sT[0],sB[0],f),lerp(sT[1],sB[1],f),lerp(sT[2],sB[2],f)]);cx.fillRect(0,HOR+Math.floor(i*sh/14),W,Math.ceil(sh/14)+1)}
+  /* sun reflection */
+  cx.fillStyle=P.sunG;for(let y=HOR+2;y<H;y+=2){const f=(y-HOR)/sh,w=Math.round(3+f*18+Math.sin(y*3+t*3)*4);cx.globalAlpha=.5*(1-f*.6);cx.fillRect(sx-w/2|0,y,w,1)}cx.globalAlpha=1;
+  /* islands & buoys */
+  for(let nm=0;nm<=120;nm+=5){const x=Math.round(shipX+(nm-S.posAnim)*NMPX);if(x<-60||x>W+60)continue;
+    if(nm%30===0)drawIsland(x,HOR+8,P,true);else{const by=HOR+20+Math.round(Math.sin(t*2+nm))*1;cx.fillStyle="#fff";cx.fillRect(x,by,3,2);cx.fillStyle="#ff5a45";cx.fillRect(x,by+2,3,3);cx.fillStyle="#222";cx.fillRect(x+1,by+5,1,2)}}
+  /* waves */
+  for(let i=0;i<11;i++){const f=i/10,y0=HOR+5+f*f*(sh-7)+f*4,per=9+i*2.2,sp=.35+i*.1;cx.fillStyle=P.foam;cx.globalAlpha=.18+f*.3;
+    for(let x=0;x<W;x++){const p=(x+off*sp+t*(3+i))/per;if(Math.sin(p*.55+i*1.3)>.55){cx.fillRect(x,Math.round(y0+Math.sin(p+i*1.7)),1,1)}}}cx.globalAlpha=1;
+  /* ship */
+  const cfg=SHIPS[shipId],im=imgs[shipId];let anim="idle";if(S.sailing)anim="sailing";else if(t<S.celebrate)anim="celebrating";else if(t<S.treasure)anim="treasure";
+  S.dip=Math.max(0,S.dip-dt*8);const bob=Math.round(Math.sin(t*2.1)*1+(S.sailing?Math.sin(t*7)*.6:0))+Math.round(S.dip);
+  const dx=Math.round(shipX-cfg.cx*cfg.sc),dy=Math.round(WATER+bob-cfg.by*cfg.sc+2);
+  /* wake */
+  if(S.sailing){for(let k=0;k<14;k++){cx.globalAlpha=.7-k*.05;cx.fillStyle="#fff";cx.fillRect(shipX-24-k*4-((t*60)%4)|0,WATER+1+(k%2)+((k*7)%3),3,1)}cx.globalAlpha=1}
+  if(im.complete&&im.naturalWidth){const[fr,fps]=ANIM[anim];const f=fr[Math.floor(t*fps)%4];const col=f%8,row=Math.floor(f/8);cx.imageSmoothingEnabled=false;
+    cx.drawImage(im,col*cfg.fw,row*cfg.fw,cfg.fw,cfg.fw,dx,dy,cfg.fw*cfg.sc,cfg.fw*cfg.sc)}
+  cx.globalAlpha=.55;cx.fillStyle=P.foam;cx.fillRect(shipX-24,WATER+1,48,1);cx.fillRect(shipX-18,WATER+2,36,1);cx.globalAlpha=1;
+  if(tod!=="day"){const lx=dx+cfg.lan[0]*cfg.sc,ly=dy+cfg.lan[1]*cfg.sc;[[16,.06],[11,.1],[6,.18]].forEach(([r,a])=>{cx.globalAlpha=a;cx.fillStyle="#ffd27a";disc(lx|0,ly|0,r)});cx.globalAlpha=1}
+  /* crates */
+  S.crates=S.crates.filter(c=>{c.vy+=dt*160;c.y+=c.vy*dt;if(c.y>=WATER-26){S.dip=Math.min(4,S.dip+1.6);return false}
+    cx.fillStyle="#7a4b24";cx.fillRect(c.x|0,c.y|0,7,6);cx.fillStyle="#b9824a";cx.fillRect(c.x|0,c.y|0,7,1);cx.fillRect((c.x|0)+3,c.y|0,1,6);cx.fillStyle="#4a2c12";cx.fillRect(c.x|0,(c.y|0)+5,7,1);return true});
+  /* birds */
+  if(tod==="day"){cx.fillStyle="#fff";for(let i=0;i<3;i++){const x=((i*140-t*9)%(W+60)+W+60)%(W+60)-30,y=20+i*11+Math.round(Math.sin(t*3+i)*2),f=Math.floor(t*4+i)%2;cx.fillRect(x|0,y,2,1);cx.fillRect((x|0)+2,y+(f?1:-1),2,1);cx.fillRect((x|0)+4,y,2,1)}}
+  /* hud sync */
+  const pct=S.posAnim/120*100;$("rfill").style.width=pct+"%";$("rme").style.left=pct+"%";$("posl").textContent=S.posAnim.toFixed(S.sailing?1:0).replace(/\.0$/,"");
+  const np=[0,30,60,90,120].find(p=>p>S.posAnim);$("nextp").textContent=np?`距下一港 ${Math.ceil(np-S.posAnim)} 海里`:"已抵达终点";
+  $("bubble").style.left=Math.round(shipX*SC)+"px";$("bubble").style.bottom=Math.round((H-dy)*SC-14)+"px";
+  requestAnimationFrame(frame)}
+[0,30,60,90,120].forEach(v=>{$("route").insertAdjacentHTML("beforeend",`<div class="tk big" style="left:${v/120*100}%"></div>`)});
+/* ===================== chat / parser ===================== */
+const FOOD={米饭:["碗",230,5],面条:["碗",350,12],牛肉面:["碗",550,22],拉面:["碗",520,20],米线:["碗",480,15],馒头:["个",220,7],包子:["个",200,7],鸡蛋:["个",75,6],牛奶:["杯",150,8],豆浆:["杯",90,7],酸奶:["杯",130,6],燕麦:["碗",180,6],面包:["片",80,3],吐司:["片",80,3],鸡胸肉:["份",165,31],牛排:["份",270,26],沙拉:["份",160,5],苹果:["个",80,.4],香蕉:["根",90,1],咖啡:["杯",5,0],拿铁:["杯",150,7],奶茶:["杯",380,3],可乐:["瓶",140,0],汉堡:["个",500,25],炸鸡:["块",250,15],薯条:["份",320,4],披萨:["片",280,12],火锅:["份",800,40],饺子:["个",45,2],红薯:["个",130,2],玉米:["根",130,4],蛋白粉:["勺",120,24],三明治:["个",300,14],麻辣烫:["份",550,22],盖饭:["份",650,25],炒饭:["份",600,15],粥:["碗",120,3],蔬菜:["份",50,2],西兰花:["份",55,4],鱼:["份",200,22],虾:["份",120,22],豆腐:["块",80,8],啤酒:["瓶",150,1]};
+const EX={慢跑:9,跑步:10,快走:5,步行:4.5,散步:4,游泳:9,骑行:7,骑车:7,力量训练:6,撸铁:6,举铁:6,健身:6,深蹲:6,俯卧撑:6,瑜伽:3.5,跳绳:12,HIIT:11,篮球:8,羽毛球:6,爬山:7};
+const PACE={跑步:6,慢跑:6.5,快走:10,步行:12,散步:14,骑行:3.5,骑车:3.5,游泳:20};
+const CN={零:0,一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,半:.5};
+function num(s){if(!s)return 1;if(/^[\d.]+$/.test(s))return parseFloat(s);if(s==="十")return 10;if(s.includes("十")){const[a,b]=s.split("十");return(a?CN[a]:1)*10+(b?CN[b]:0)}return CN[s]??1}
+const fkeys=Object.keys(FOOD).sort((a,b)=>b.length-a.length),ekeys=Object.keys(EX).sort((a,b)=>b.length-a.length);
+function parse(text){const out=[];let rest=text;const items=[];
+  const NUM="([零一二两三四五六七八九十半\\d.]+)?",UNIT="(个|碗|杯|片|份|块|根|只|盘|袋|瓶|串|勺|粒)?";
+  fkeys.forEach(k=>{rest=rest.replace(new RegExp(NUM+"\\s*"+UNIT+"\\s*(?:的)?"+k,"g"),(m,q,u)=>{const[du,kc,pr]=FOOD[k];items.push({idx:text.indexOf(m),type:"meal",name:k,qty:num(q),unit:u||du,per:kc,pp:pr,note:""});return " ".repeat(m.length)})});
+  items.sort((a,b)=>a.idx-b.idx);const h=new Date().getHours();
+  const meal=/早(餐|饭|上)/.test(text)?"早餐":/(午餐|午饭|中午)/.test(text)?"午餐":/(晚餐|晚饭|晚上)/.test(text)?"晚餐":/(夜宵|宵夜)/.test(text)?"夜宵":h<10?"早餐":h<15?"午餐":h<21?"晚餐":"夜宵";
+  items.forEach(i=>{i.note=meal;out.push(i)});
+  text.split(/[，,。；;、\n]|然后|之后|还有/).forEach(cl=>{const k=ekeys.find(x=>cl.includes(x));if(!k)return;let min=null,note="";
+    let m=cl.match(/([零一二两三四五六七八九十半\d.]+)\s*个?\s*(小时|h)/);if(m){min=num(m[1])*60;if(/半/.test(cl.slice(m.index+m[0].length,m.index+m[0].length+1)))min+=30}
+    if(min==null){m=cl.match(/([零一二两三四五六七八九十半\d.]+)\s*(分钟|分)/);if(m)min=num(m[1])}
+    const km=cl.match(/([\d.]+)\s*(公里|km|千米)/i);if(km){note=`${km[1]} 公里`;if(min==null)min=parseFloat(km[1])*(PACE[k]||8)}
+    const st=cl.match(/(\d+)\s*步/);if(st&&min==null){min=parseInt(st[1])/100;note=`${st[1]} 步`}
+    if(min==null){min=30;note="未说明时长，按 30 分钟估算"}
+    out.push({idx:text.indexOf(cl),type:"ex",name:k,qty:Math.round(min),unit:"分钟",per:EX[k],pp:0,note})});
+  const w=text.match(/体重\s*(?:是|为|：|:)?\s*([\d.]+)\s*(kg|公斤|斤)?/i)||text.match(/([\d.]+)\s*(kg|公斤)/i);
+  if(w){let v=parseFloat(w[1]);if(w[2]==="斤"||(v>100&&!w[2]))v/=2;out.push({type:"wt",name:"体重",qty:+v.toFixed(1),unit:"kg",per:0,pp:0,note:""})}
+  if(/休息|躺平|摸鱼|不练/.test(text)&&!out.some(o=>o.type==="ex"))out.push({type:"rest",name:"今天休息",qty:1,unit:"天",per:0,pp:0,note:"连航保留"});
+  return out}
+const kcal=i=>Math.round(i.per*i.qty),pro=i=>Math.round(i.pp*i.qty);
+let crew="cap",entries=[],used=0,idc=0,lastWt=68.4,coins=128,streak=12;const goal={in:1800,pr:90,mv:40};
+const stream=$("stream"),scroll=()=>stream.scrollTo({top:stream.scrollHeight,behavior:"smooth"});
+Object.entries(CREW).forEach(([k,v])=>{const b=document.createElement("button");b.className="pick"+(k===crew?" on":"");b.append(pa(k));b.append(v.n);b.onclick=()=>{crew=k;document.querySelectorAll(".pick").forEach(x=>x.classList.remove("on"));b.classList.add("on")};$("picks").append(b)});
+function addMe(t){stream.insertAdjacentHTML("beforeend",`<div class="row me"><div><div class="who">我</div><div class="bub"></div></div></div>`);stream.lastElementChild.querySelector(".bub").textContent=t;scroll()}
+function addCrew(html,who=crew){const r=document.createElement("div");r.className="row";r.append(pa(who));const b=document.createElement("div");b.style.minWidth=0;b.innerHTML=`<div class="who">${CREW[who].n}</div><div class="bub">${html}</div>`;r.append(b);stream.append(r);scroll();return r}
+let bt;function say(role,text,ms=4200){$("bav").replaceChildren(pa(role));$("btx").textContent=text;$("bubble").classList.add("show");clearTimeout(bt);bt=setTimeout(()=>$("bubble").classList.remove("show"),ms)}
+const ICON={meal:["#fork","#ff7a59"],ex:["#run","#0e7c86"],wt:["#scale","#8a6bd6"],rest:["#moon","#5b6bd6"]};
+function slipHTML(items){return `<div class="slip"><div class="slip-h"><span>识别结果，可直接修改数量</span><span class="pill">待确认</span></div>`+items.map((i,n)=>{const[ic,c]=ICON[i.type],k=i.type==="meal"||i.type==="ex";
+  return `<div class="it" data-n="${n}" style="--c:${c}"><div class="ic"><svg class="i"><use href="${ic}"/></svg></div><div class="nm"><b>${i.type==="meal"?i.note+" · "+i.name:i.name}</b><small>${i.type==="meal"?"蛋白质 "+pro(i)+" g":i.note||""}</small></div>
+  <div class="qty">${i.type==="rest"?"":`<input type="number" step="${i.type==="wt"?.1:1}" min="0" value="${i.qty}">`}${i.unit}</div><div class="kc ${i.type==="ex"?"neg":""}">${k?(i.type==="ex"?"−":"+")+kcal(i)+"<small>kcal</small>":""}</div></div>`}).join("")+
+  `<div class="slip-f"><span class="sum"></span><div style="display:flex;gap:8px"><button class="btn ghost no">放弃</button><button class="btn yes">记入日志</button></div></div></div>`}
+const REPLY={cap:["收到，我替你记下了。","明白，已经整理好了。"],coach:["不错，数据我整理好了。","动起来就是好事。"],cook:["我来替你算一算。","吃得明白才走得远。"]};
+function tip(items){const ex=items.filter(i=>i.type==="ex"),ml=items.filter(i=>i.type==="meal"),kin=ml.reduce((s,i)=>s+kcal(i),0),pr=ml.reduce((s,i)=>s+pro(i),0);
+  if(crew==="cook"&&ml.length)return pr<20?"蛋白质有点少，晚上加点鸡胸肉、鱼或豆腐。":"蛋白质不错，记得配点蔬菜。";
+  if(crew==="coach"&&ex.length)return "运动后 30 分钟内补点蛋白质，恢复更快。";
+  if(crew==="coach"&&ml.length&&!ex.length)return "今天还没动，饭后走 20 分钟怎么样？";
+  if(kin>800)return "这一餐热量偏高，后面可以清淡些。";return""}
+function send(){const t=$("inp").value.trim();if(!t)return;$("inp").value="";$("inp").style.height="";addMe(t);
+  const ty=addCrew('<span class="typing"><i></i><i></i><i></i></span>');
+  setTimeout(()=>{const items=parse(t);ty.remove();
+    if(!items.length){addCrew("这句话里我没找到吃喝或运动的信息。可以说说具体吃了什么、练了多久。");return}
+    const r=addCrew(`${REPLY[crew][Math.random()*2|0]}${tip(items)?" "+tip(items):""}${slipHTML(items)}`),slip=r.querySelector(".slip");
+    const sum=()=>{const k=items.filter(i=>i.type==="meal").reduce((s,i)=>s+kcal(i),0),b=items.filter(i=>i.type==="ex").reduce((s,i)=>s+kcal(i),0);slip.querySelector(".sum").textContent=[k?`摄入约 ${k} kcal`:"",b?`消耗约 ${b} kcal`:""].filter(Boolean).join("　·　")||"　"};sum();
+    slip.querySelectorAll(".it").forEach(row=>{const i=items[row.dataset.n],inp=row.querySelector("input");if(!inp)return;inp.oninput=()=>{i.qty=parseFloat(inp.value)||0;if(i.type!=="wt"){row.querySelector(".kc").innerHTML=(i.type==="ex"?"−":"+")+kcal(i)+"<small>kcal</small>";row.querySelector("small").textContent=i.type==="meal"?"蛋白质 "+pro(i)+" g":i.note}sum()}});
+    slip.querySelector(".no").onclick=()=>{r.remove();toast("已放弃")};
+    slip.querySelector(".yes").onclick=()=>{slip.classList.add("ok");slip.querySelector(".pill").textContent="已入账";
+      const time=new Date().toTimeString().slice(0,5),before=badges().filter(b=>b.lit).length;items.forEach(i=>entries.push({...i,id:++idc,time}));items.filter(i=>i.type==="wt").forEach(i=>lastWt=i.qty);
+      for(let k=0;k<Math.min(5,items.length);k++)setTimeout(()=>S.crates.push({x:W*.36-14+Math.random()*24,y:-8,vy:20}),k*160);
+      render();const after=badges().filter(b=>b.lit).length;
+      setTimeout(()=>{say(crew,after>before?`点亮了 ${after-before} 枚徽章，可以扬帆了！`:"记下了，货物已装船。")},700)};
+  },850)}
+$("send").onclick=send;$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("inp").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"});
+["早上一杯豆浆，两个包子，一个鸡蛋","中午一碗牛肉面，下午跑步5公里","晚上练了一小时力量训练，吃了鸡胸肉和沙拉","今天体重 68.2kg","今天休息"].forEach(s=>{const b=document.createElement("button");b.className="chip";b.textContent=s;b.onclick=()=>{$("inp").value=s;$("inp").focus()};$("chips").append(b)});
+/* ===================== judge / ledger ===================== */
+function totals(){const ml=entries.filter(e=>e.type==="meal"),ex=entries.filter(e=>e.type==="ex");return{kin:ml.reduce((s,i)=>s+kcal(i),0),pr:ml.reduce((s,i)=>s+pro(i),0),mv:ex.reduce((s,i)=>s+i.qty,0),burn:ex.reduce((s,i)=>s+kcal(i),0),meals:new Set(ml.map(m=>m.note)).size}}
+function badges(){const t=totals();return[
+ {k:"meal",ic:"#fork",c:"#ff7a59",l:"记录餐食",s:"至少记 2 餐",lit:t.meals>=2},
+ {k:"pro",ic:"#dumb",c:"#4c9a5b",l:"蛋白质达标",s:`达到目标的 80%`,lit:t.pr>=goal.pr*.8},
+ {k:"mv",ic:"#run",c:"#0e7c86",l:"动一动",s:"运动 ≥ 20 分钟",lit:t.mv>=20},
+ {k:"kc",ic:"#flame",c:"#e0a02a",l:"热量不超标",s:"已记 2 餐且在目标内",lit:t.meals>=2&&t.kin<=goal.in*1.05}]}
+function render(){const t=totals(),bs=badges(),lit=bs.filter(b=>b.lit).length,avail=Math.max(0,lit-used);
+  $("badges").innerHTML=bs.map(b=>`<div class="bd ${b.lit?"lit":""}" style="--c:${b.c}"><div class="ic"><svg class="i"><use href="${b.ic}"/></svg></div><div><b>${b.l}</b><small>${b.s}</small></div></div>`).join("");
+  $("judge").textContent=`${lit} / 4`;
+  $("vtext").innerHTML=lit===0?"点亮的徽章越多，今天能掷的骰子越多":`<b>${["","起步不错","状态在线","今天很稳","满分航行"][lit]}</b>　已获得 ${lit} 颗骰子，已用 ${used} 颗`;
+  S.clouds=[6,5,3,2,0][lit];
+  $("v-in").textContent=`${t.kin} / ${goal.in} kcal`;$("t-in").style.width=Math.min(100,t.kin/goal.in*100)+"%";
+  $("v-pr").textContent=`${t.pr} / ${goal.pr} g`;$("t-pr").style.width=Math.min(100,t.pr/goal.pr*100)+"%";
+  $("v-mv").textContent=`${t.mv} / ${goal.mv} min`;$("t-mv").style.width=Math.min(100,t.mv/goal.mv*100)+"%";
+  $("v-wt").textContent=lastWt+" kg";$("net").textContent=entries.length?`净摄入 ${t.kin-t.burn} kcal`:"";$("ec").textContent=entries.length?entries.length+" 条":"";
+  $("elist").innerHTML=entries.length?entries.slice().reverse().map(e=>`<div class="e"><time>${e.time}</time><span>${e.type==="meal"?e.name+" ×"+e.qty:e.type==="ex"?e.name+" "+e.qty+" 分钟":e.type==="wt"?"体重 "+e.qty+" kg":e.name}</span>${e.type==="meal"||e.type==="ex"?`<em class="${e.type==="ex"?"neg":""}">${e.type==="ex"?"−":"+"}${kcal(e)}</em>`:"<em></em>"}</div>`).join(""):'<div class="empty">还没有记录，对船员说一句话吧</div>';
+  $("sail").disabled=avail<1||S.sailing;$("sailt").textContent=avail>0?"扬帆出发":"记录后可扬帆";$("sailn").textContent=avail+" 骰";$("coins").textContent=coins;$("streak").textContent=streak}
+/* ===================== sailing ===================== */
+let pendingMsg="";
+$("sail").onclick=()=>{const avail=badges().filter(b=>b.lit).length-used;if(avail<1||S.sailing)return;used+=avail;$("sail").disabled=true;
+  const ov=$("diceov");ov.innerHTML="";const ds=[];for(let i=0;i<avail;i++){const d=document.createElement("div");d.className="pd roll";d.textContent="?";ov.append(d);ds.push(d)}
+  const sumEl=document.createElement("div");sumEl.className="dice-sum";ov.append(sumEl);ov.classList.add("show");
+  const iv=setInterval(()=>ds.forEach(d=>d.textContent=1+Math.floor(Math.random()*3)),80);
+  setTimeout(()=>{clearInterval(iv);let sum=0;ds.forEach(d=>{const n=1+Math.floor(Math.random()*3);sum+=n;d.textContent=n;d.classList.remove("roll")});sumEl.textContent=`+${sum} 海里`;
+    setTimeout(()=>{ov.classList.remove("show");S.target=Math.min(120,S.pos+sum);S.sailing=true;pendingMsg=`顺风！前进了 ${sum} 海里。`;render()},1000)},900)};
+function onArrive(){const t=(performance.now()-T0)/1000;const lit=badges().filter(b=>b.lit).length;
+  if([30,60,90,120].some(p=>S.pos-0.01<=p&&p<=S.pos+0.01)||[30,60,90,120].includes(Math.round(S.pos))){}
+  let msg=pendingMsg;if(Math.random()<.4){const c=5+Math.floor(Math.random()*11);coins+=c;S.treasure=t+3;msg+=` 还捞到一个漂流宝箱，+${c} 金币。`;toast(`发现宝箱 +${c} 金币`)}else S.celebrate=t+(lit===4?4:2);
+  addCrew(msg);say("cap",msg);render()}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
+/* ===================== init ===================== */
+const d=new Date();$("dateline").textContent=`${d.getMonth()+1} 月 ${d.getDate()} 日 · 第 47 天`;
+addCrew("早，船长。不用点打卡，直接对我说一句话就行：吃了什么、练了多久、称了多少。我整理好数字，你确认就记账，记得越完整，点亮的徽章越多，能掷的骰子也越多。","cap");
+resize();render();requestAnimationFrame(frame);
+setTimeout(()=>say("cap","今天的海面很平静，出发前先告诉我你吃了什么吧。",5000),700);
+</script>
+</body>
+</html>
